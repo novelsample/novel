@@ -809,6 +809,356 @@
       }
     }
 
+        /* Apple Books Style Music Player Bar */
+    .music-player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(253, 251, 247, 0.98);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-top: 1px solid var(--border-light);
+      padding: 12px 20px;
+      z-index: 1001;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+    }
+
+    body.dark .music-player-bar {
+      background: rgba(22, 20, 18, 0.98);
+    }
+
+    .music-player-bar.active {
+      transform: translateY(0);
+    }
+
+    .music-player-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 760px;
+      margin: 0 auto;
+      gap: 16px;
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .music-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .music-label {
+      font-size: 0.7rem;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .music-title {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      font-size: 14px;
+    }
+
+    .music-btn:hover {
+      background: var(--bg-tertiary);
+      color: var(--accent-primary);
+      transform: scale(1.1);
+    }
+
+    .music-btn.play-pause {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-primary);
+      color: white;
+      font-size: 16px;
+    }
+
+    .music-btn.play-pause:hover {
+      background: var(--accent-secondary);
+      transform: scale(1.05);
+    }
+
+    .close-music {
+      margin-left: 8px;
+    }
+
+    .music-progress {
+      max-width: 760px;
+      margin: 8px auto 0;
+      padding: 0;
+    }
+
+    .progress-bar {
+      height: 3px;
+      background: var(--border-light);
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* Apple Books Style Enhancements */
+    .main-container {
+      padding-bottom: 100px; /* Space for music player */
+    }
+
+    /* Improved Mobile Responsiveness - Apple Books Style */
+    @media (max-width: 768px) {
+      .header {
+        padding: 0 16px;
+        height: 56px;
+        backdrop-filter: blur(20px) saturate(180%);
+      }
+
+      .book-title {
+        font-size: 0.95rem;
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+      }
+
+      .main-container {
+        padding: 80px 24px 100px;
+      }
+
+      .main-title {
+        font-size: 1.8rem;
+        line-height: 1.3;
+      }
+
+      .author {
+        font-size: 0.95rem;
+      }
+
+      .chapter-title {
+        font-size: 1.4rem;
+        line-height: 1.3;
+      }
+
+      .prose {
+        font-size: 1.05rem;
+        line-height: 1.9;
+        text-align: left;
+        hyphens: auto;
+      }
+
+      .prose p {
+        text-indent: 1.5em;
+        margin-bottom: 1.4em;
+      }
+
+      .prose p:first-child::first-letter {
+        font-size: 3em;
+        line-height: 0.9;
+      }
+
+      .cover-img {
+        width: 160px;
+        height: 240px;
+      }
+
+      .synopsis {
+        padding: 24px;
+        margin: 0 -8px;
+      }
+
+      .synopsis::before {
+        font-size: 80px;
+        top: -5px;
+      }
+
+      .sidebar {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .nav-bar {
+        gap: 12px;
+        margin-top: 40px;
+        padding-top: 30px;
+      }
+
+      .nav-btn {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+        flex: 1;
+        justify-content: center;
+      }
+
+      .page-num {
+        order: 0;
+        width: auto;
+        font-size: 0.85rem;
+      }
+
+      /* Mobile Music Player Adjustments */
+      .music-player-content {
+        padding: 0;
+        gap: 12px;
+      }
+
+      .music-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+      }
+
+      .music-title {
+        font-size: 0.85rem;
+        max-width: 120px;
+      }
+
+      .music-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+      }
+
+      .music-btn.play-pause {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+      }
+
+      .dropdown {
+        min-width: 260px;
+        right: -20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        font-size: 16px;
+      }
+
+      .main-container {
+        padding: 72px 20px 100px;
+      }
+
+      .main-title {
+        font-size: 1.5rem;
+      }
+
+      .chapter-title {
+        font-size: 1.25rem;
+      }
+
+      .prose {
+        font-size: 1rem;
+        line-height: 1.85;
+      }
+
+      .prose p:first-child::first-letter {
+        font-size: 2.5em;
+      }
+
+      .cover-img {
+        width: 140px;
+        height: 210px;
+      }
+
+      .ornament {
+        margin: 30px auto;
+      }
+
+      .nav-bar {
+        flex-wrap: nowrap;
+      }
+
+      .nav-btn span {
+        display: none;
+      }
+
+      .nav-btn::after {
+        content: attr(data-short);
+      }
+
+      .music-player-bar {
+        padding: 10px 16px;
+      }
+
+      .music-info {
+        gap: 8px;
+      }
+
+      .music-text {
+        max-width: 100px;
+      }
+    }
+
+    /* iPhone Safe Area Support */
+    @supports (padding-bottom: env(safe-area-inset-bottom)) {
+      .music-player-bar {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+      
+      .main-container {
+        padding-bottom: calc(100px + env(safe-area-inset-bottom));
+      }
+    }
+
     /* Print Styles */
     @media print {
       .header,
@@ -830,7 +1180,44 @@
   </style>
 </head>
 <body>
-  <div class="reading-progress" id="readingProgress"></div>
+    <div class="reading-progress" id="readingProgress"></div>
+  
+  <!-- Hidden Audio Element -->
+  <audio id="bgMusic" preload="none"></audio>
+  
+  <!-- Music Player Bar (Apple Books Style) -->
+  <div class="music-player-bar" id="musicPlayerBar">
+    <div class="music-player-content">
+      <div class="music-info">
+        <div class="music-icon">
+          <i class="fas fa-music"></i>
+        </div>
+        <div class="music-text">
+          <span class="music-label">Sedang Diputar</span>
+          <span class="music-title" id="nowPlayingTitle">Pilih musik...</span>
+        </div>
+      </div>
+      <div class="music-controls">
+        <button class="music-btn" id="prevMusicBtn">
+          <i class="fas fa-step-backward"></i>
+        </button>
+        <button class="music-btn play-pause" id="playPauseBtn">
+          <i class="fas fa-play"></i>
+        </button>
+        <button class="music-btn" id="nextMusicBtn">
+          <i class="fas fa-step-forward"></i>
+        </button>
+      </div>
+      <button class="music-btn close-music" id="closeMusicBar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="music-progress">
+      <div class="progress-bar" id="musicProgressBar">
+        <div class="progress-fill" id="musicProgressFill"></div>
+      </div>
+    </div>
+  </div>
 
   <header class="header" id="header">
     <div class="header-left">
@@ -951,12 +1338,16 @@
       }
     ];
 
-    const musics = [
-      { id: 1, title: "Rainy Cafe Piano", url: "https://www.youtube.com/watch?v=1zxR2X9uQ6Y" },
-      { id: 2, title: "Cinematic Strings", url: "https://www.youtube.com/watch?v=bNNXm-fXz6o" },
-      { id: 3, title: "Cello & Piano Duet", url: "https://www.youtube.com/watch?v=wX-yA14u2E4" },
-      { id: 4, title: "Ambient Reading Music", url: "https://www.youtube.com/watch?v=lTRiuFIWV54" }
-    ];
+// Menggunakan audio file yang bisa diputar langsung (MP3 dari CDN)
+const musics = [
+  { id: 1, title: "Rainy Cafe Piano", url: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" },
+  { id: 2, title: "Cinematic Strings", url: "https://cdn.pixabay.com/download/audio/2022/03/09/audio_97e2df2f59.mp3" },
+  { id: 3, title: "Cello & Piano Duet", url: "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3" },
+  { id: 4, title: "Ambient Reading Music", url: "https://cdn.pixabay.com/download/audio/2021/09/06/audio_30c3b9c0c0.mp3" }
+];
+
+// Audio player instance
+let audioPlayer = null;
 
     // ============================================
     // STATE MANAGEMENT
@@ -1034,12 +1425,12 @@
       
       html += `
         <nav class="nav-bar">
-          <button class="nav-btn" id="prevBtn" ${currentIdx === 0 ? 'disabled' : ''}>
-            <i class="fas fa-chevron-left"></i> Sebelumnya
+          <button class="nav-btn" id="prevBtn" ${currentIdx === 0 ? 'disabled' : ''} data-short="Prev">
+            <i class="fas fa-chevron-left"></i> <span>Sebelumnya</span>
           </button>
           <span class="page-num">${currentIdx + 1} / ${chapters.length}</span>
-          <button class="nav-btn" id="nextBtn" ${currentIdx === chapters.length - 1 ? 'disabled' : ''}>
-            Selanjutnya <i class="fas fa-chevron-right"></i>
+          <button class="nav-btn" id="nextBtn" ${currentIdx === chapters.length - 1 ? 'disabled' : ''} data-short="Next">
+            <span>Selanjutnya</span> <i class="fas fa-chevron-right"></i>
           </button>
         </nav>
       `;
@@ -1123,31 +1514,167 @@
       renderSidebar();
     }
 
+        // ============================================
+    // MUSIC PLAYER FUNCTIONS (Fixed)
+    // ============================================
+    function initAudioPlayer() {
+      audioPlayer = document.getElementById('bgMusic');
+      
+      // Audio event listeners
+      audioPlayer.addEventListener('timeupdate', updateMusicProgress);
+      audioPlayer.addEventListener('ended', () => {
+        playNextMusic();
+      });
+      audioPlayer.addEventListener('loadedmetadata', () => {
+        console.log('Audio loaded:', audioPlayer.duration);
+      });
+      audioPlayer.addEventListener('error', (e) => {
+        console.error('Audio error:', e);
+        showMusicError();
+      });
+    }
+
+    function updateMusicProgress() {
+      if (audioPlayer && audioPlayer.duration) {
+        const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+        document.getElementById('musicProgressFill').style.width = progress + '%';
+      }
+    }
+
+    function showMusicBar() {
+      document.getElementById('musicPlayerBar').classList.add('active');
+    }
+
+    function hideMusicBar() {
+      document.getElementById('musicPlayerBar').classList.remove('active');
+      pauseMusic();
+    }
+
+    function playMusic(id) {
+      if (!audioPlayer) initAudioPlayer();
+      
+      const music = musics.find(m => m.id === id);
+      if (!music) return;
+      
+      // If same music, just toggle play/pause
+      if (currentMusic === id && audioPlayer.src) {
+        if (audioPlayer.paused) {
+          audioPlayer.play().then(() => {
+            isPlaying = true;
+            updateMusicUI();
+          }).catch(err => {
+            console.error('Play failed:', err);
+          });
+        } else {
+          audioPlayer.pause();
+          isPlaying = false;
+          updateMusicUI();
+        }
+        return;
+      }
+      
+      // New music
+      currentMusic = id;
+      audioPlayer.src = music.url;
+      audioPlayer.volume = 0.5; // Set default volume
+      
+      audioPlayer.play().then(() => {
+        isPlaying = true;
+        showMusicBar();
+        updateMusicUI();
+      }).catch(err => {
+        console.error('Playback failed:', err);
+        // Try to handle autoplay restrictions
+        isPlaying = false;
+        updateMusicUI();
+      });
+    }
+
+    function pauseMusic() {
+      if (audioPlayer && !audioPlayer.paused) {
+        audioPlayer.pause();
+        isPlaying = false;
+        updateMusicUI();
+      }
+    }
+
+    function playNextMusic() {
+      if (!currentMusic) return;
+      const currentIndex = musics.findIndex(m => m.id === currentMusic);
+      const nextIndex = (currentIndex + 1) % musics.length;
+      playMusic(musics[nextIndex].id);
+    }
+
+    function playPrevMusic() {
+      if (!currentMusic) return;
+      const currentIndex = musics.findIndex(m => m.id === currentMusic);
+      const prevIndex = (currentIndex - 1 + musics.length) % musics.length;
+      playMusic(musics[prevIndex].id);
+    }
+
+    function updateMusicUI() {
+      const musicBtn = document.getElementById('musicBtn');
+      const playPauseIcon = document.querySelector('#playPauseBtn i');
+      const nowPlayingTitle = document.getElementById('nowPlayingTitle');
+      
+      // Update header button
+      musicBtn.classList.toggle('active', isPlaying);
+      
+      // Update play/pause button
+      if (playPauseIcon) {
+        playPauseIcon.className = isPlaying ? 'fas fa-pause' : 'fas fa-play';
+      }
+      
+      // Update title
+      if (currentMusic) {
+        const music = musics.find(m => m.id === currentMusic);
+        if (music && nowPlayingTitle) {
+          nowPlayingTitle.textContent = music.title;
+        }
+      }
+      
+      // Update dropdown list
+      renderMusic();
+    }
+
+    function showMusicError() {
+      const nowPlayingTitle = document.getElementById('nowPlayingTitle');
+      if (nowPlayingTitle) {
+        nowPlayingTitle.textContent = 'Error memuat audio';
+        setTimeout(() => {
+          if (currentMusic) {
+            const music = musics.find(m => m.id === currentMusic);
+            if (music) nowPlayingTitle.textContent = music.title;
+          }
+        }, 3000);
+      }
+    }
+
     function renderMusic() {
       const container = document.getElementById('musicList');
+      if (!container) return;
+      
       container.innerHTML = musics.map(m => `
         <div class="music-item ${currentMusic === m.id ? 'active' : ''}" data-id="${m.id}">
           <span>${m.title}</span>
-          <i class="fas ${currentMusic === m.id && isPlaying ? 'fa-pause-circle' : 'fa-play-circle'}"></i>
+          <i class="fas ${currentMusic === m.id && isPlaying ? 'fa-volume-up' : 'fa-play'}"></i>
         </div>
       `).join('');
       
       container.querySelectorAll('.music-item').forEach(item => {
         item.addEventListener('click', () => {
           const id = parseInt(item.dataset.id);
-          if (currentMusic === id) {
-            isPlaying = !isPlaying;
-          } else {
-            currentMusic = id;
-            isPlaying = true;
-          }
-          renderMusic();
-          
-          // Update button state
-          const musicBtn = document.getElementById('musicBtn');
-          musicBtn.classList.toggle('active', isPlaying);
+          playMusic(id);
         });
       });
+    }
+
+    function seekMusic(e) {
+      if (!audioPlayer || !audioPlayer.duration) return;
+      const progressBar = document.getElementById('musicProgressBar');
+      const rect = progressBar.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      audioPlayer.currentTime = pos * audioPlayer.duration;
     }
 
     function refreshContent() {
@@ -1180,12 +1707,28 @@
       if (e.target === sidebarOverlay) closeSidebar();
     });
 
-    // Music Dropdown
+    // Music Dropdown & Player Controls
     document.getElementById('musicBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       musicDropdown.classList.toggle('open');
       if (musicDropdown.classList.contains('open')) renderMusic();
     });
+
+    // Music Player Bar Controls
+    document.getElementById('playPauseBtn').addEventListener('click', () => {
+      if (currentMusic) {
+        playMusic(currentMusic);
+      } else {
+        playMusic(musics[0].id);
+      }
+    });
+
+    document.getElementById('nextMusicBtn').addEventListener('click', playNextMusic);
+    document.getElementById('prevMusicBtn').addEventListener('click', playPrevMusic);
+    document.getElementById('closeMusicBar').addEventListener('click', hideMusicBar);
+    
+    // Progress bar click to seek
+    document.getElementById('musicProgressBar').addEventListener('click', seekMusic);
 
     document.addEventListener('click', (e) => {
       if (!musicDropdown.contains(e.target) && !document.getElementById('musicBtn').contains(e.target)) {
@@ -1318,6 +1861,7 @@
 
     function init() {
       loadSavedSettings();
+      initAudioPlayer(); // Initialize audio player
       renderSidebar();
       updatePage(0);
       updateReadingProgress();
