@@ -5,18 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Gema Di Ujung Senja — Pembaca Novel Modern</title>
   
-  <!-- Google Fonts: Crimson Text untuk bacaan novel yang nyaman, Playfair Display untuk judul -->
+  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  
-  <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- YouTube IFrame API -->
-  <script src="https://www.youtube.com/iframe_api"></script></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
   
   <style>
     :root {
-      /* Warna mode terang - krem lembut seperti kertas novel */
       --bg-primary: #faf8f5;
       --bg-secondary: #f5f2ed;
       --bg-card: #ffffff;
@@ -28,20 +23,15 @@
       --accent-hover: #6b5637;
       --shadow: rgba(0, 0, 0, 0.06);
       
-      /* Typography scale */
       --font-novel: 'Crimson Text', Georgia, serif;
       --font-display: 'Playfair Display', serif;
       --font-ui: system-ui, -apple-system, sans-serif;
       
-      /* Spacing */
       --prose-width: 65ch;
-      --paragraph-spacing: 0;
       --line-height-novel: 1.8;
-      --indent-size: 2em;
     }
 
     body.dark {
-      /* Warna mode gelap - abu-abu gelap, bukan hitam pekat */
       --bg-primary: #1a1a1a;
       --bg-secondary: #242424;
       --bg-card: #2d2d2d;
@@ -73,9 +63,10 @@
       font-size: 18px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
-    /* Scrollbar yang minimalis */
+    /* Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -94,7 +85,7 @@
     .header {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 100;
       backdrop-filter: blur(16px);
       background-color: rgba(250, 248, 245, 0.92);
       border-bottom: 1px solid var(--border-color);
@@ -135,7 +126,6 @@
       gap: 0.5rem;
     }
 
-    /* Tombol ikon */
     .icon-btn {
       background: transparent;
       border: none;
@@ -161,24 +151,172 @@
       color: var(--accent-color);
     }
 
-    /* Konten utama */
-    .container {
-      max-width: 900px;
+    /* Main Container dengan Perspective untuk 3D */
+    .main-wrapper {
+      perspective: 2000px;
+      perspective-origin: center center;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 6rem;
+      padding: 2rem 1.5rem 6rem;
+      position: relative;
+    }
+
+    /* Book Container */
+    .book-container {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Page Wrapper untuk efek buku */
+    .page-wrapper {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Halaman yang sedang aktif */
+    .page-current {
+      position: relative;
+      width: 100%;
+      backface-visibility: hidden;
+      transform-origin: left center;
+      animation: pageEnter 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Halaman yang akan ditinggalkan */
+    .page-exit {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      backface-visibility: hidden;
+      transform-origin: left center;
+      animation: pageExit 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      pointer-events: none;
+    }
+
+    /* Animasi Page Turn - Efek membuka lembar buku */
+    @keyframes pageEnter {
+      0% {
+        transform: rotateY(-90deg) translateX(-50px);
+        opacity: 0;
+        filter: brightness(0.8);
+      }
+      50% {
+        filter: brightness(0.9);
+      }
+      100% {
+        transform: rotateY(0deg) translateX(0);
+        opacity: 1;
+        filter: brightness(1);
+      }
+    }
+
+    @keyframes pageExit {
+      0% {
+        transform: rotateY(0deg) translateX(0);
+        opacity: 1;
+        filter: brightness(1);
+      }
+      50% {
+        filter: brightness(0.9);
+      }
+      100% {
+        transform: rotateY(90deg) translateX(50px);
+        opacity: 0;
+        filter: brightness(0.8);
+      }
+    }
+
+    /* Reverse animations untuk navigasi mundur */
+    .page-current.reverse {
+      animation: pageEnterReverse 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .page-exit.reverse {
+      animation: pageExitReverse 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes pageEnterReverse {
+      0% {
+        transform: rotateY(90deg) translateX(50px);
+        opacity: 0;
+        filter: brightness(0.8);
+      }
+      50% {
+        filter: brightness(0.9);
+      }
+      100% {
+        transform: rotateY(0deg) translateX(0);
+        opacity: 1;
+        filter: brightness(1);
+      }
+    }
+
+    @keyframes pageExitReverse {
+      0% {
+        transform: rotateY(0deg) translateX(0);
+        opacity: 1;
+        filter: brightness(1);
+      }
+      50% {
+        filter: brightness(0.9);
+      }
+      100% {
+        transform: rotateY(-90deg) translateX(-50px);
+        opacity: 0;
+        filter: brightness(0.8);
+      }
+    }
+
+    /* Shadow effect saat page turn */
+    .page-shadow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.2) 0%,
+        rgba(0, 0, 0, 0) 20%,
+        rgba(0, 0, 0, 0) 80%,
+        rgba(0, 0, 0, 0.1) 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .page-exit .page-shadow {
+      opacity: 1;
+    }
+
+    /* Content styling */
+    .content-inner {
+      background: var(--bg-primary);
+      position: relative;
+      z-index: 1;
     }
 
     /* Cover buku */
     .book-cover-section {
       text-align: center;
-      margin-bottom: 4rem;
-      animation: fadeIn 0.8s ease-out;
+      padding: 2rem 0 4rem;
     }
 
     .cover-wrapper {
       position: relative;
       display: inline-block;
       margin-bottom: 2rem;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease;
+    }
+
+    .cover-wrapper:hover {
+      transform: rotateY(-5deg) rotateX(5deg);
     }
 
     .cover-img {
@@ -187,16 +325,9 @@
       object-fit: cover;
       border-radius: 8px;
       box-shadow: 
-        0 20px 40px -12px rgba(0, 0, 0, 0.25),
-        0 4px 12px rgba(0, 0, 0, 0.1);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .cover-img:hover {
-      transform: translateY(-4px);
-      box-shadow: 
-        0 28px 50px -12px rgba(0, 0, 0, 0.3),
-        0 6px 16px rgba(0, 0, 0, 0.12);
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 10px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
     }
 
     .book-title-main {
@@ -215,7 +346,6 @@
       margin-bottom: 2rem;
     }
 
-    /* Sinopsis card */
     .synopsis-card {
       background: var(--bg-card);
       border-radius: 16px;
@@ -245,9 +375,9 @@
       font-style: italic;
     }
 
-    /* Bab */
+    /* Chapter styling */
     .chapter-container {
-      animation: fadeIn 0.6s ease-out;
+      padding: 2rem 0;
     }
 
     .chapter-header {
@@ -275,7 +405,6 @@
       color: var(--text-primary);
     }
 
-    /* Prose novel - styling utama untuk teks */
     .prose-novel {
       max-width: var(--prose-width);
       margin: 0 auto;
@@ -288,18 +417,16 @@
     }
 
     .prose-novel p {
-      margin-bottom: var(--paragraph-spacing);
-      text-indent: var(--indent-size);
+      margin-bottom: 0;
+      text-indent: 2em;
       orphans: 3;
       widows: 3;
     }
 
-    /* Paragraf pertama tidak di-indent */
     .prose-novel p:first-of-type {
       text-indent: 0;
     }
 
-    /* Drop cap untuk paragraf pertama bab */
     .prose-novel p:first-of-type::first-letter {
       font-family: var(--font-display);
       font-size: 3.5em;
@@ -311,7 +438,7 @@
       font-weight: 700;
     }
 
-    /* Navigasi bab */
+    /* Navigation */
     .chapter-nav {
       display: flex;
       align-items: center;
@@ -338,6 +465,23 @@
       cursor: pointer;
       transition: all 0.2s ease;
       color: var(--text-secondary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(139, 111, 71, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav-btn:hover::before {
+      left: 100%;
     }
 
     .nav-btn:hover:not(:disabled) {
@@ -367,7 +511,7 @@
     .sidebar-overlay {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 200;
       display: flex;
       visibility: hidden;
       opacity: 0;
@@ -442,6 +586,20 @@
       background: transparent;
       color: var(--text-secondary);
       width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 3px;
+      background: var(--accent-color);
+      transform: scaleY(0);
+      transition: transform 0.2s;
     }
 
     .chapter-item:hover {
@@ -449,13 +607,21 @@
       color: var(--text-primary);
     }
 
+    .chapter-item:hover::before {
+      transform: scaleY(1);
+    }
+
     .chapter-item.active {
-      background: var(--accent-color);
-      color: white;
+      background: var(--bg-secondary);
+      color: var(--accent-color);
       font-weight: 500;
     }
 
-    /* Dropdown musik */
+    .chapter-item.active::before {
+      transform: scaleY(1);
+    }
+
+    /* Music Dropdown */
     .music-dropdown {
       position: absolute;
       right: 0;
@@ -465,7 +631,7 @@
       border-radius: 16px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
       border: 1px solid var(--border-color);
-      z-index: 45;
+      z-index: 150;
       padding: 1rem;
       display: none;
     }
@@ -547,10 +713,91 @@
       background: var(--bg-primary);
     }
 
-    /* Animasi */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Page Corner Effect - Efek sudut halaman yang dapat di-flip */
+    .page-corner {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 60px;
+      height: 60px;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+
+    .page-corner::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 0 60px 60px;
+      border-color: transparent transparent var(--border-color) transparent;
+      transition: all 0.3s ease;
+      box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .page-corner:hover::before {
+      border-width: 0 0 80px 80px;
+      border-color: transparent transparent var(--accent-color) transparent;
+    }
+
+    .page-corner::after {
+      content: '→';
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .page-corner:hover::after {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    /* Loading Animation */
+    .page-loading {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1000;
+      display: none;
+    }
+
+    .page-loading.active {
+      display: block;
+    }
+
+    .book-loader {
+      width: 60px;
+      height: 80px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: bookFlip 1.5s infinite ease-in-out;
+    }
+
+    @keyframes bookFlip {
+      0%, 100% { transform: rotateY(0deg); }
+      50% { transform: rotateY(-180deg); }
+    }
+
+    .book-loader-page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--accent-color);
+      border-radius: 4px;
+      backface-visibility: hidden;
+    }
+
+    .book-loader-page:nth-child(2) {
+      transform: rotateY(180deg);
+      background: var(--bg-secondary);
     }
 
     /* Responsive */
@@ -559,8 +806,8 @@
         font-size: 16px;
       }
       
-      .container {
-        padding: 2rem 1.25rem 4rem;
+      .main-wrapper {
+        padding: 1rem 1rem 4rem;
       }
       
       .cover-img {
@@ -569,7 +816,7 @@
       }
       
       .prose-novel {
-        text-align: left; /* Justify terkadang buruk di mobile */
+        text-align: left;
       }
       
       .prose-novel p:first-of-type::first-letter {
@@ -581,9 +828,7 @@
       }
     }
 
-    /* Utility */
     .relative { position: relative; }
-    .hidden { display: none; }
   </style>
 </head>
 <body>
@@ -620,10 +865,18 @@
       </div>
     </header>
 
-    <!-- Main content -->
-    <main class="container" id="mainContent">
-      <!-- Content injected via JS -->
-    </main>
+    <!-- Main content dengan efek buku -->
+    <div class="main-wrapper">
+      <div class="book-container" id="bookContainer">
+        <div class="page-wrapper" id="pageWrapper">
+          <!-- Content akan di-render di sini -->
+          <div class="page-current" id="pageContent">
+            <div class="content-inner" id="mainContent"></div>
+            <div class="page-shadow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Sidebar -->
     <div id="sidebarOverlay" class="sidebar-overlay">
@@ -638,14 +891,22 @@
         <div id="chapterListSidebar" class="chapter-list"></div>
       </div>
     </div>
+
+    <!-- Loading Animation -->
+    <div class="page-loading" id="pageLoading">
+      <div class="book-loader">
+        <div class="book-loader-page"></div>
+        <div class="book-loader-page"></div>
+      </div>
+    </div>
   </div>
 
   <script>
     // Data
     const bookInfo = {
-      title: "Gema Pontianak",
-      author: "Febri",
-      synopsis: "gafadfashmdgvsadjhglksja,gjslkagdsalgsahglhalgjhaglhsa;ga",
+      title: "Gema Di Ujung Senja",
+      author: "Nama Penulismu",
+      synopsis: "Di sebuah kota kecil yang perlahan dilupakan waktu, Senja dan Aksara menemukan makna dari setiap kata yang tak pernah terucap. Ini adalah kisah tentang kenangan, kerinduan, dan melodi yang menyatukan mereka di antara pertemuan dan perpisahan.",
       coverImageUrl: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=800"
     };
 
@@ -691,7 +952,7 @@
     // State
     let currentChapterIdx = 0;
     let isDark = false;
-    let fontSizeLevel = 0; // -2 to +2
+    let fontSizeLevel = 0;
     let sidebarOpen = false;
     let musicMenuOpen = false;
     let currentMusicId = null;
@@ -699,8 +960,8 @@
     let youtubePlayer = null;
     let playerReady = false;
     let pendingVideoId = null;
+    let isAnimating = false;
 
-    // Constants
     const FONT_SIZE_BASE = 18;
     const FONT_SIZE_STEP = 2;
 
@@ -714,10 +975,9 @@
       return FONT_SIZE_BASE + (fontSizeLevel * FONT_SIZE_STEP);
     }
 
-    function renderMainContent() {
-      const mainEl = document.getElementById('mainContent');
-      const chapter = chapters[currentChapterIdx];
-      const showCover = (currentChapterIdx === 0);
+    function generateContent(chapterIdx) {
+      const chapter = chapters[chapterIdx];
+      const showCover = (chapterIdx === 0);
       const fontSize = getFontSize();
       
       let html = '';
@@ -752,35 +1012,100 @@
         </article>
       `;
       
-      mainEl.innerHTML = html;
-      
-      // Inject navigation
-      injectNavButtons();
+      return html;
     }
 
-    function injectNavButtons() {
-      const mainEl = document.getElementById('mainContent');
-      const existingNav = document.getElementById('chapterNav');
-      if (existingNav) existingNav.remove();
+    function generateNavButtons() {
+      return `
+        <div class="chapter-nav" id="chapterNav">
+          <button id="prevChapterBtn" class="nav-btn prev" ${currentChapterIdx === 0 ? 'disabled' : ''}>
+            <i class="fas fa-arrow-left"></i> Sebelumnya
+          </button>
+          <span class="chapter-indicator">${currentChapterIdx + 1} dari ${chapters.length}</span>
+          <button id="nextChapterBtn" class="nav-btn" ${currentChapterIdx === chapters.length - 1 ? 'disabled' : ''}>
+            Selanjutnya <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    // Fungsi utama untuk page turn animation
+    function navigateChapter(direction) {
+      if (isAnimating) return;
       
-      const navDiv = document.createElement('div');
-      navDiv.id = 'chapterNav';
-      navDiv.className = 'chapter-nav';
-      navDiv.innerHTML = `
-        <button id="prevChapterBtn" class="nav-btn prev" ${currentChapterIdx === 0 ? 'disabled' : ''}>
-          <i class="fas fa-arrow-left"></i> Sebelumnya
-        </button>
-        <span class="chapter-indicator">${currentChapterIdx + 1} dari ${chapters.length}</span>
-        <button id="nextChapterBtn" class="nav-btn" ${currentChapterIdx === chapters.length - 1 ? 'disabled' : ''}>
-          Selanjutnya <i class="fas fa-arrow-right"></i>
-        </button>
+      const newIdx = currentChapterIdx + direction;
+      if (newIdx < 0 || newIdx >= chapters.length) return;
+      
+      isAnimating = true;
+      
+      const pageWrapper = document.getElementById('pageWrapper');
+      const currentPage = document.getElementById('pageContent');
+      const mainContent = document.getElementById('mainContent');
+      
+      // Simpan konten halaman saat ini
+      const currentContent = mainContent.innerHTML;
+      
+      // Buat halaman exit (yang akan ditutup)
+      const exitPage = document.createElement('div');
+      exitPage.className = 'page-exit' + (direction < 0 ? ' reverse' : '');
+      exitPage.innerHTML = `
+        <div class="content-inner">${currentContent}</div>
+        <div class="page-shadow"></div>
       `;
       
-      mainEl.appendChild(navDiv);
+      // Update index
+      currentChapterIdx = newIdx;
       
-      // Attach events
-      document.getElementById('prevChapterBtn').addEventListener('click', prevChapter);
-      document.getElementById('nextChapterBtn').addEventListener('click', nextChapter);
+      // Generate konten baru
+      const newContent = generateContent(currentChapterIdx) + generateNavButtons();
+      
+      // Setup halaman baru
+      const newPage = document.createElement('div');
+      newPage.className = 'page-current' + (direction < 0 ? ' reverse' : '');
+      newPage.id = 'pageContent';
+      newPage.innerHTML = `
+        <div class="content-inner" id="mainContent">${newContent}</div>
+        <div class="page-shadow"></div>
+      `;
+      
+      // Clear dan setup wrapper
+      pageWrapper.innerHTML = '';
+      pageWrapper.appendChild(exitPage);
+      pageWrapper.appendChild(newPage);
+      
+      // Attach events ke tombol navigasi baru
+      attachNavEvents();
+      
+      // Scroll ke atas
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Cleanup setelah animasi selesai
+      setTimeout(() => {
+        exitPage.remove();
+        newPage.classList.remove('reverse');
+        isAnimating = false;
+        updateSidebarHighlight();
+      }, 800);
+    }
+
+    function attachNavEvents() {
+      const prevBtn = document.getElementById('prevChapterBtn');
+      const nextBtn = document.getElementById('nextChapterBtn');
+      
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => navigateChapter(-1));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => navigateChapter(1));
+      }
+    }
+
+    function renderInitial() {
+      const mainContent = document.getElementById('mainContent');
+      mainContent.innerHTML = generateContent(currentChapterIdx) + generateNavButtons();
+      attachNavEvents();
+      renderSidebarList();
+      renderMusicDropdown();
     }
 
     function renderSidebarList() {
@@ -793,18 +1118,24 @@
       `).join('');
       sidebarList.innerHTML = html;
       
-      // Attach events
       sidebarList.querySelectorAll('.chapter-item').forEach(btn => {
         btn.addEventListener('click', (e) => {
           const idx = parseInt(btn.dataset.chapterIndex);
-          if (!isNaN(idx)) {
-            currentChapterIdx = idx;
-            refreshUI();
+          if (!isNaN(idx) && idx !== currentChapterIdx && !isAnimating) {
+            const direction = idx > currentChapterIdx ? 1 : -1;
+            // Jump ke chapter tertentu
+            while (currentChapterIdx !== idx && !isAnimating) {
+              navigateChapter(direction);
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
             closeSidebar();
           }
         });
       });
+    }
+
+    function updateSidebarHighlight() {
+      renderSidebarList();
     }
 
     function renderMusicDropdown() {
@@ -826,7 +1157,6 @@
       
       container.innerHTML = itemsHtml;
       
-      // Attach events
       container.querySelectorAll('.music-control').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -871,51 +1201,30 @@
       const musicBtn = document.getElementById('musicMenuBtn');
       
       if (isMusicPlaying && currentMusicId !== null) {
-        musicIcon.className = 'fas fa-music';
         musicBtn.classList.add('active');
-        musicBtn.style.animation = 'pulse 2s infinite';
       } else {
-        musicIcon.className = 'fas fa-music';
         musicBtn.classList.remove('active');
-        musicBtn.style.animation = 'none';
-      }
-    }
-
-    function refreshUI() {
-      renderMainContent();
-      renderSidebarList();
-      renderMusicDropdown();
-      updateMusicUI();
-    }
-
-    function nextChapter() {
-      if (currentChapterIdx < chapters.length - 1) {
-        currentChapterIdx++;
-        refreshUI();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    function prevChapter() {
-      if (currentChapterIdx > 0) {
-        currentChapterIdx--;
-        refreshUI();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
     function increaseFont() {
       if (fontSizeLevel < 3) {
         fontSizeLevel++;
-        refreshUI();
+        refreshContent();
       }
     }
 
     function decreaseFont() {
       if (fontSizeLevel > -2) {
         fontSizeLevel--;
-        refreshUI();
+        refreshContent();
       }
+    }
+
+    function refreshContent() {
+      const mainContent = document.getElementById('mainContent');
+      mainContent.innerHTML = generateContent(currentChapterIdx) + generateNavButtons();
+      attachNavEvents();
     }
 
     function toggleDarkMode() {
@@ -923,7 +1232,6 @@
       document.body.classList.toggle('dark', isDark);
       const themeIcon = document.getElementById('themeIcon');
       themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-      refreshUI();
     }
 
     function openSidebar() {
@@ -1012,7 +1320,7 @@
 
     // Initialization
     document.addEventListener('DOMContentLoaded', () => {
-      refreshUI();
+      renderInitial();
       
       // Event listeners
       document.getElementById('sidebarToggleBtn').addEventListener('click', openSidebar);
@@ -1030,8 +1338,8 @@
       
       // Keyboard navigation
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft' && !sidebarOpen) prevChapter();
-        if (e.key === 'ArrowRight' && !sidebarOpen) nextChapter();
+        if (e.key === 'ArrowLeft' && !sidebarOpen && !isAnimating) navigateChapter(-1);
+        if (e.key === 'ArrowRight' && !sidebarOpen && !isAnimating) navigateChapter(1);
         if (e.key === 'Escape') {
           closeSidebar();
           if (musicMenuOpen) {
