@@ -3,45 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Gema Di Ujung Senja — Pembaca Novel Modern</title>
   
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Meta tags untuk mencegah caching -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <title>Gema Di Ujung Senja</title>
+  
+  <!-- Google Fonts dengan timestamp untuk mencegah cache -->
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap&v=1" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://www.youtube.com/iframe_api"></script>
   
   <style>
+    /* CSS Variables */
     :root {
       --bg-primary: #faf8f5;
       --bg-secondary: #f5f2ed;
-      --bg-card: #ffffff;
       --text-primary: #2c2c2c;
       --text-secondary: #5a5a5a;
-      --text-muted: #8a8a8a;
-      --border-color: #e8e4de;
-      --accent-color: #8b6f47;
-      --accent-hover: #6b5637;
-      --shadow: rgba(0, 0, 0, 0.06);
+      --accent: #8b6f47;
+      --border: #e8e4de;
       
-      --font-novel: 'Crimson Text', Georgia, serif;
+      --font-body: 'Crimson Text', Georgia, serif;
       --font-display: 'Playfair Display', serif;
-      --font-ui: system-ui, -apple-system, sans-serif;
-      
-      --prose-width: 65ch;
-      --line-height-novel: 1.8;
     }
 
     body.dark {
       --bg-primary: #1a1a1a;
       --bg-secondary: #242424;
-      --bg-card: #2d2d2d;
       --text-primary: #e8e6e3;
       --text-secondary: #b8b5b0;
-      --text-muted: #8a8782;
-      --border-color: #3a3a3a;
-      --accent-color: #c9a86c;
-      --accent-hover: #d4b87d;
-      --shadow: rgba(0, 0, 0, 0.3);
+      --accent: #c9a86c;
+      --border: #3a3a3a;
     }
 
     * {
@@ -50,504 +44,292 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: var(--font-novel);
-      background-color: var(--bg-primary);
+      font-family: var(--font-body);
+      background: var(--bg-primary);
       color: var(--text-primary);
-      transition: background-color 0.3s ease, color 0.3s ease;
-      line-height: var(--line-height-novel);
       font-size: 18px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.8;
       overflow-x: hidden;
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border-color);
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--text-muted);
+      transition: background 0.3s, color 0.3s;
     }
 
     /* Header */
     .header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 100;
-      backdrop-filter: blur(16px);
-      background-color: rgba(250, 248, 245, 0.92);
-      border-bottom: 1px solid var(--border-color);
-      transition: all 0.3s ease;
-    }
-    
-    body.dark .header {
-      background-color: rgba(26, 26, 26, 0.92);
-    }
-
-    .header-container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      height: 64px;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 0 20px;
+      z-index: 1000;
+      transition: background 0.3s;
+    }
+    
+    body.dark .header {
+      background: rgba(26, 26, 26, 0.95);
     }
 
-    .header-left {
+    .header-left, .header-right {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 10px;
     }
 
     .book-title {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
     }
 
     .icon-btn {
-      background: transparent;
+      width: 36px;
+      height: 36px;
       border: none;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      cursor: pointer;
+      background: transparent;
       color: var(--text-secondary);
-      transition: all 0.2s ease;
-      display: inline-flex;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      transition: all 0.2s;
+      position: relative;
     }
 
     .icon-btn:hover {
-      background-color: var(--bg-secondary);
+      background: var(--bg-secondary);
       color: var(--text-primary);
-      transform: translateY(-1px);
     }
 
     .icon-btn.active {
-      color: var(--accent-color);
+      color: var(--accent);
     }
 
-    /* Main Container dengan Perspective untuk 3D */
-    .main-wrapper {
-      perspective: 2000px;
-      perspective-origin: center center;
-      max-width: 1000px;
+    /* Main Container */
+    .main-container {
+      max-width: 720px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 6rem;
+      padding: 80px 20px 40px;
       position: relative;
     }
 
-    /* Book Container */
-    .book-container {
+    /* Page View - Simplified & Smooth */
+    .page-view {
       position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 60vh;
     }
 
-    /* Page Wrapper untuk efek buku */
-    .page-wrapper {
-      position: relative;
-      width: 100%;
-      transform-style: preserve-3d;
-      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    .page-content {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+      will-change: opacity, transform;
     }
 
-    /* Halaman yang sedang aktif */
-    .page-current {
-      position: relative;
-      width: 100%;
-      backface-visibility: hidden;
-      transform-origin: left center;
-      animation: pageEnter 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
-
-    /* Halaman yang akan ditinggalkan */
-    .page-exit {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      backface-visibility: hidden;
-      transform-origin: left center;
-      animation: pageExit 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-      pointer-events: none;
-    }
-
-    /* Animasi Page Turn - Efek membuka lembar buku */
-    @keyframes pageEnter {
-      0% {
-        transform: rotateY(-90deg) translateX(-50px);
-        opacity: 0;
-        filter: brightness(0.8);
-      }
-      50% {
-        filter: brightness(0.9);
-      }
-      100% {
-        transform: rotateY(0deg) translateX(0);
-        opacity: 1;
-        filter: brightness(1);
-      }
-    }
-
-    @keyframes pageExit {
-      0% {
-        transform: rotateY(0deg) translateX(0);
-        opacity: 1;
-        filter: brightness(1);
-      }
-      50% {
-        filter: brightness(0.9);
-      }
-      100% {
-        transform: rotateY(90deg) translateX(50px);
-        opacity: 0;
-        filter: brightness(0.8);
-      }
-    }
-
-    /* Reverse animations untuk navigasi mundur */
-    .page-current.reverse {
-      animation: pageEnterReverse 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
-
-    .page-exit.reverse {
-      animation: pageExitReverse 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
-
-    @keyframes pageEnterReverse {
-      0% {
-        transform: rotateY(90deg) translateX(50px);
-        opacity: 0;
-        filter: brightness(0.8);
-      }
-      50% {
-        filter: brightness(0.9);
-      }
-      100% {
-        transform: rotateY(0deg) translateX(0);
-        opacity: 1;
-        filter: brightness(1);
-      }
-    }
-
-    @keyframes pageExitReverse {
-      0% {
-        transform: rotateY(0deg) translateX(0);
-        opacity: 1;
-        filter: brightness(1);
-      }
-      50% {
-        filter: brightness(0.9);
-      }
-      100% {
-        transform: rotateY(-90deg) translateX(-50px);
-        opacity: 0;
-        filter: brightness(0.8);
-      }
-    }
-
-    /* Shadow effect saat page turn */
-    .page-shadow {
+    .page-content.animating-out {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      bottom: 0;
-      background: linear-gradient(
-        to right,
-        rgba(0, 0, 0, 0.2) 0%,
-        rgba(0, 0, 0, 0) 20%,
-        rgba(0, 0, 0, 0) 80%,
-        rgba(0, 0, 0, 0.1) 100%
-      );
-      pointer-events: none;
       opacity: 0;
-      transition: opacity 0.3s;
+      pointer-events: none;
     }
 
-    .page-exit .page-shadow {
-      opacity: 1;
+    .page-content.animating-out.next {
+      transform: translateX(-30px);
     }
 
-    /* Content styling */
-    .content-inner {
-      background: var(--bg-primary);
-      position: relative;
-      z-index: 1;
+    .page-content.animating-out.prev {
+      transform: translateX(30px);
     }
 
-    /* Cover buku */
-    .book-cover-section {
+    .page-content.animating-in {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+
+    .page-content.animating-in.prev {
+      transform: translateX(-30px);
+    }
+
+    /* Content Styles */
+    .cover-section {
       text-align: center;
-      padding: 2rem 0 4rem;
-    }
-
-    .cover-wrapper {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 2rem;
-      transform-style: preserve-3d;
-      transition: transform 0.3s ease;
-    }
-
-    .cover-wrapper:hover {
-      transform: rotateY(-5deg) rotateX(5deg);
+      padding: 40px 0;
     }
 
     .cover-img {
-      width: 220px;
-      height: 330px;
+      width: 200px;
+      height: 300px;
       object-fit: cover;
       border-radius: 8px;
-      box-shadow: 
-        0 25px 50px -12px rgba(0, 0, 0, 0.25),
-        0 10px 20px rgba(0, 0, 0, 0.1);
-      transition: all 0.3s ease;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      margin-bottom: 30px;
+      transition: transform 0.3s;
     }
 
-    .book-title-main {
+    .cover-img:hover {
+      transform: translateY(-5px);
+    }
+
+    .main-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
     }
 
-    .book-author {
-      font-size: 1.125rem;
+    .author {
+      font-size: 1.1rem;
       color: var(--text-secondary);
       font-style: italic;
-      margin-bottom: 2rem;
+      margin-bottom: 30px;
     }
 
-    .synopsis-card {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: 0 4px 20px var(--shadow);
-      max-width: 600px;
-      margin: 0 auto;
+    .synopsis {
+      background: var(--bg-secondary);
+      padding: 25px;
+      border-radius: 12px;
       text-align: left;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border);
     }
 
     .synopsis-label {
-      font-family: var(--font-ui);
       font-size: 0.75rem;
-      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .synopsis-text {
-      font-family: var(--font-novel);
-      font-size: 1.05rem;
-      line-height: 1.7;
+      letter-spacing: 0.1em;
       color: var(--text-secondary);
-      font-style: italic;
+      margin-bottom: 10px;
+      font-weight: 600;
     }
 
-    /* Chapter styling */
-    .chapter-container {
-      padding: 2rem 0;
-    }
-
+    /* Chapter */
     .chapter-header {
       text-align: center;
-      margin-bottom: 3rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .chapter-number {
-      font-family: var(--font-ui);
-      font-size: 0.875rem;
-      font-weight: 600;
+    .chapter-num {
+      font-size: 0.85rem;
+      color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--accent-color);
-      margin-bottom: 0.75rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 8px;
+      font-weight: 600;
     }
 
     .chapter-title {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-size: 1.8rem;
       font-weight: 600;
-      line-height: 1.3;
-      color: var(--text-primary);
     }
 
-    .prose-novel {
-      max-width: var(--prose-width);
-      margin: 0 auto;
-      font-size: clamp(1.125rem, 2vw, 1.25rem);
-      line-height: var(--line-height-novel);
+    .prose {
+      font-size: 1.15rem;
+      line-height: 1.9;
       text-align: justify;
       hyphens: auto;
-      -webkit-hyphens: auto;
-      color: var(--text-primary);
     }
 
-    .prose-novel p {
-      margin-bottom: 0;
+    .prose p {
+      margin-bottom: 1.5em;
       text-indent: 2em;
-      orphans: 3;
-      widows: 3;
     }
 
-    .prose-novel p:first-of-type {
+    .prose p:first-child {
       text-indent: 0;
     }
 
-    .prose-novel p:first-of-type::first-letter {
+    .prose p:first-child::first-letter {
       font-family: var(--font-display);
-      font-size: 3.5em;
+      font-size: 3.2em;
       float: left;
-      line-height: 0.8;
-      margin-right: 0.1em;
-      margin-top: 0.05em;
-      color: var(--accent-color);
+      line-height: 0.9;
+      margin-right: 0.08em;
+      color: var(--accent);
       font-weight: 700;
     }
 
     /* Navigation */
-    .chapter-nav {
+    .nav-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border-color);
-      max-width: var(--prose-width);
-      margin-left: auto;
-      margin-right: auto;
+      align-items: center;
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
     }
 
     .nav-btn {
+      padding: 10px 20px;
+      border: 1px solid var(--border);
       background: transparent;
-      border: 1px solid var(--border-color);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 50px;
-      font-family: var(--font-ui);
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
       color: var(--text-secondary);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .nav-btn::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(139, 111, 71, 0.1), transparent);
-      transition: left 0.5s;
-    }
-
-    .nav-btn:hover::before {
-      left: 100%;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
     }
 
     .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
       background: var(--bg-secondary);
-      border-color: var(--accent-color);
-      color: var(--accent-color);
-      transform: translateX(2px);
-    }
-
-    .nav-btn.prev:hover:not(:disabled) {
-      transform: translateX(-2px);
     }
 
     .nav-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.3;
       cursor: not-allowed;
     }
 
-    .chapter-indicator {
-      font-family: var(--font-ui);
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      font-weight: 500;
+    .page-num {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
     }
 
     /* Sidebar */
     .sidebar-overlay {
       position: fixed;
       inset: 0;
-      z-index: 200;
-      display: flex;
-      visibility: hidden;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
       opacity: 0;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
     }
 
     .sidebar-overlay.open {
-      visibility: visible;
       opacity: 1;
+      visibility: visible;
     }
 
-    .sidebar-backdrop {
-      position: absolute;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(4px);
-    }
-
-    .sidebar-panel {
-      position: relative;
-      width: 320px;
-      height: 100%;
-      background-color: var(--bg-primary);
-      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 300px;
+      background: var(--bg-primary);
       transform: translateX(-100%);
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      flex-direction: column;
-      padding: 1.5rem;
+      transition: transform 0.3s ease-out;
+      padding: 20px;
+      overflow-y: auto;
+      z-index: 2001;
+      border-right: 1px solid var(--border);
     }
 
-    body.dark .sidebar-panel {
-      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
-    }
-
-    .sidebar-overlay.open .sidebar-panel {
+    .sidebar-overlay.open .sidebar {
       transform: translateX(0);
     }
 
@@ -555,51 +337,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
     }
 
     .sidebar-title {
       font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 600;
+      font-size: 1.3rem;
     }
 
     .chapter-list {
-      flex: 1;
-      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 5px;
     }
 
     .chapter-item {
-      text-align: left;
-      padding: 0.875rem 1rem;
-      border-radius: 12px;
-      font-family: var(--font-ui);
-      font-size: 0.95rem;
+      padding: 12px 15px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.2s;
       border: none;
       background: transparent;
+      text-align: left;
       color: var(--text-secondary);
       width: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .chapter-item::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 3px;
-      background: var(--accent-color);
-      transform: scaleY(0);
-      transition: transform 0.2s;
     }
 
     .chapter-item:hover {
@@ -607,298 +370,127 @@
       color: var(--text-primary);
     }
 
-    .chapter-item:hover::before {
-      transform: scaleY(1);
-    }
-
     .chapter-item.active {
-      background: var(--bg-secondary);
-      color: var(--accent-color);
-      font-weight: 500;
+      background: var(--accent);
+      color: white;
     }
 
-    .chapter-item.active::before {
-      transform: scaleY(1);
-    }
-
-    /* Music Dropdown */
-    .music-dropdown {
-      position: absolute;
-      right: 0;
-      top: 52px;
-      width: 280px;
-      background: var(--bg-card);
-      border-radius: 16px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-      border: 1px solid var(--border-color);
-      z-index: 150;
-      padding: 1rem;
-      display: none;
-    }
-
-    body.dark .music-dropdown {
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    .music-dropdown.open {
+    .chapter-item small {
       display: block;
-      animation: slideDown 0.2s ease-out;
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-bottom: 3px;
     }
 
-    @keyframes slideDown {
+    /* Dropdown */
+    .dropdown {
+      position: absolute;
+      top: 45px;
+      right: 0;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      min-width: 250px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      display: none;
+      z-index: 1500;
+    }
+
+    .dropdown.open {
+      display: block;
+      animation: fadeIn 0.2s;
+    }
+
+    @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .music-header {
-      font-family: var(--font-ui);
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-muted);
+    .dropdown-title {
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      font-weight: 600;
     }
 
     .music-item {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 0.75rem;
-      border-radius: 10px;
-      font-family: var(--font-ui);
-      font-size: 0.9rem;
+      align-items: center;
+      padding: 10px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background 0.2s ease;
-      color: var(--text-secondary);
+      transition: background 0.2s;
     }
 
     .music-item:hover {
       background: var(--bg-secondary);
     }
 
-    .music-item.active-track {
-      background: var(--bg-secondary);
-      color: var(--accent-color);
-      font-weight: 500;
-    }
-
-    .music-item-title {
-      flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-right: 0.75rem;
-    }
-
-    .music-control {
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text-muted);
-      font-size: 1.25rem;
-      transition: color 0.2s ease;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-    }
-
-    .music-control:hover {
-      color: var(--accent-color);
-      background: var(--bg-primary);
-    }
-
-    /* Page Corner Effect - Efek sudut halaman yang dapat di-flip */
-    .page-corner {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 60px;
-      height: 60px;
-      cursor: pointer;
-      z-index: 10;
-      transition: all 0.3s ease;
-    }
-
-    .page-corner::before {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 0 0 60px 60px;
-      border-color: transparent transparent var(--border-color) transparent;
-      transition: all 0.3s ease;
-      box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.1);
-    }
-
-    .page-corner:hover::before {
-      border-width: 0 0 80px 80px;
-      border-color: transparent transparent var(--accent-color) transparent;
-    }
-
-    .page-corner::after {
-      content: '→';
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      color: var(--text-muted);
-      font-size: 1.2rem;
-      transition: all 0.3s ease;
-    }
-
-    .page-corner:hover::after {
-      color: white;
-      transform: translateX(5px);
-    }
-
-    /* Loading Animation */
-    .page-loading {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 1000;
-      display: none;
-    }
-
-    .page-loading.active {
-      display: block;
-    }
-
-    .book-loader {
-      width: 60px;
-      height: 80px;
-      position: relative;
-      transform-style: preserve-3d;
-      animation: bookFlip 1.5s infinite ease-in-out;
-    }
-
-    @keyframes bookFlip {
-      0%, 100% { transform: rotateY(0deg); }
-      50% { transform: rotateY(-180deg); }
-    }
-
-    .book-loader-page {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background: var(--accent-color);
-      border-radius: 4px;
-      backface-visibility: hidden;
-    }
-
-    .book-loader-page:nth-child(2) {
-      transform: rotateY(180deg);
-      background: var(--bg-secondary);
+    .music-item.active {
+      color: var(--accent);
     }
 
     /* Responsive */
-    @media (max-width: 640px) {
-      body {
-        font-size: 16px;
-      }
-      
-      .main-wrapper {
-        padding: 1rem 1rem 4rem;
-      }
-      
-      .cover-img {
-        width: 180px;
-        height: 270px;
-      }
-      
-      .prose-novel {
-        text-align: left;
-      }
-      
-      .prose-novel p:first-of-type::first-letter {
-        font-size: 2.8em;
-      }
-      
-      .sidebar-panel {
-        width: 280px;
-      }
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .main-title { font-size: 1.8rem; }
+      .chapter-title { font-size: 1.4rem; }
+      .prose { font-size: 1.05rem; text-align: left; }
+      .cover-img { width: 160px; height: 240px; }
+      .sidebar { width: 260px; }
     }
-
-    .relative { position: relative; }
   </style>
 </head>
 <body>
-  <div id="app-root">
-    <!-- Header -->
-    <header class="header">
-      <div class="header-container">
-        <div class="header-left">
-          <button id="sidebarToggleBtn" class="icon-btn" aria-label="Daftar isi">
-            <i class="fas fa-bars"></i>
-          </button>
-          <h1 class="book-title">Gema Di Ujung Senja</h1>
-        </div>
-        <div class="header-right">
-          <div class="relative">
-            <button id="musicMenuBtn" class="icon-btn" aria-label="Musik latar">
-              <i id="musicIcon" class="fas fa-music"></i>
-            </button>
-            <div id="musicDropdown" class="music-dropdown">
-              <div class="music-header">🎵 Instrumen Latar</div>
-              <div id="musicListContainer"></div>
-            </div>
-          </div>
-          <button id="decreaseFontBtn" class="icon-btn" aria-label="Perkecil teks" title="Perkecil teks">
-            <i class="fas fa-font" style="font-size: 12px;"></i>
-          </button>
-          <button id="increaseFontBtn" class="icon-btn" aria-label="Perbesar teks" title="Perbesar teks">
-            <i class="fas fa-font" style="font-size: 16px;"></i>
-          </button>
-          <button id="themeToggleBtn" class="icon-btn" aria-label="Ganti tema">
-            <i id="themeIcon" class="fas fa-moon"></i>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main content dengan efek buku -->
-    <div class="main-wrapper">
-      <div class="book-container" id="bookContainer">
-        <div class="page-wrapper" id="pageWrapper">
-          <!-- Content akan di-render di sini -->
-          <div class="page-current" id="pageContent">
-            <div class="content-inner" id="mainContent"></div>
-            <div class="page-shadow"></div>
-          </div>
-        </div>
-      </div>
+  <header class="header">
+    <div class="header-left">
+      <button class="icon-btn" id="menuBtn" title="Daftar Isi">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="book-title">Gema Di Ujung Senja</span>
     </div>
-
-    <!-- Sidebar -->
-    <div id="sidebarOverlay" class="sidebar-overlay">
-      <div class="sidebar-backdrop"></div>
-      <div class="sidebar-panel">
-        <div class="sidebar-header">
-          <h2 class="sidebar-title">Daftar Isi</h2>
-          <button id="closeSidebarBtn" class="icon-btn">
-            <i class="fas fa-times"></i>
-          </button>
+    <div class="header-right">
+      <div style="position: relative;">
+        <button class="icon-btn" id="musicBtn" title="Musik">
+          <i class="fas fa-music"></i>
+        </button>
+        <div class="dropdown" id="musicDropdown">
+          <div class="dropdown-title">🎵 Instrumen Latar</div>
+          <div id="musicList"></div>
         </div>
-        <div id="chapterListSidebar" class="chapter-list"></div>
       </div>
+      <button class="icon-btn" id="fontDown" title="Perkecil teks">
+        <i class="fas fa-font" style="font-size: 11px;"></i>
+      </button>
+      <button class="icon-btn" id="fontUp" title="Perbesar teks">
+        <i class="fas fa-font" style="font-size: 15px;"></i>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="Mode gelap">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
     </div>
+  </header>
 
-    <!-- Loading Animation -->
-    <div class="page-loading" id="pageLoading">
-      <div class="book-loader">
-        <div class="book-loader-page"></div>
-        <div class="book-loader-page"></div>
-      </div>
+  <main class="main-container">
+    <div class="page-view" id="pageView">
+      <!-- Content rendered here -->
     </div>
+  </main>
+
+  <!-- Sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Daftar Isi</h2>
+        <button class="icon-btn" id="closeSidebar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
+    </aside>
   </div>
 
   <script>
@@ -906,449 +498,305 @@
     const bookInfo = {
       title: "Gema Di Ujung Senja",
       author: "Nama Penulismu",
-      synopsis: "Di sebuah kota kecil yang perlahan dilupakan waktu, Senja dan Aksara menemukan makna dari setiap kata yang tak pernah terucap. Ini adalah kisah tentang kenangan, kerinduan, dan melodi yang menyatukan mereka di antara pertemuan dan perpisahan.",
-      coverImageUrl: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=800"
+      synopsis: "Di sebuah kota kecil yang perlahan dilupakan waktu, Senja dan Aksara menemukan makna dari setiap kata yang tak pernah terucap. Kisah tentang kenangan, kerinduan, dan melodi yang menyatukan mereka.",
+      cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400"
     };
 
-    const backgroundMusics = [
-      { id: 1, title: "Rainy Cafe Piano", youtubeUrl: "https://www.youtube.com/watch?v=1zxR2X9uQ6Y" },
-      { id: 2, title: "Beautiful Cinematic Music", youtubeUrl: "https://www.youtube.com/watch?v=bNNXm-fXz6o" },
-      { id: 3, title: "Melancholic Cello & Piano", youtubeUrl: "https://www.youtube.com/watch?v=wX-yA14u2E4" }
-    ];
-
     const chapters = [
-      { 
-        id: 1, 
-        title: "Pertemuan Pertama", 
+      {
+        id: 1,
+        title: "Pertemuan Pertama",
         content: [
-          "Angin sore itu berhembus cukup pelan, membawa aroma petrichor dari hujan yang baru saja reda. Di sudut sebuah kedai kopi tua yang berdiri megah di pinggir jalan berbatu, Aksara duduk termenung sambil memandangi cangkir kopinya yang mulai mendingin. Uap tipis mengepul perlahan, seolah menari dalam keheningan yang menyelimuti ruangan.",
-          "Ia tak pernah menyangka, di hari yang tampak begitu biasa ini, di saat langit masih berwarna kelabu dan jalanan masih basah, ia akan bertemu dengan seseorang yang kelak mengubah seluruh alur kehidupannya. Bukan dengan cara yang dramatis atau seperti dalam novel-novel romantis yang sering ia baca, melainkan dengan sederhana, seperti halnya angin yang menyelinap masuk melalui celah jendela.",
-          "Lonceng tembaga di atas pintu bergemerincing dengan suara merdu yang menembus keheningan. Seorang gadis masuk, mengibaskan sisa rintik hujan dari payungnya yang berwarna kuning pucat. Rambutnya sebahu, basah di ujung-ujungnya, dan matanya—ya, matanya—memancarkan kehangatan yang kontras dengan dinginnya udara sore itu. Seolah dalam matanya tersimpan secercah matahari yang enggan tenggelam.",
-          "Senja. Nama yang kelak Aksara eja dalam setiap baris puisinya, yang akan menjadi pengisi lembar-lembar buku hariannya, dan yang akan menggema dalam setiap detak jantungnya hingga ujung waktu."
-        ] 
+          "Angin sore itu berhembus cukup pelan, membawa aroma petrichor dari hujan yang baru saja reda. Di sudut sebuah kedai kopi tua, Aksara duduk termenung sambil memandangi cangkir kopinya yang mulai mendingin.",
+          "Ia tak pernah menyangka, di hari yang tampak begitu biasa ini, ia akan bertemu dengan seseorang yang kelak mengubah seluruh alur kehidupannya.",
+          "Lonceng di atas pintu bergemerincing. Seorang gadis masuk, mengibaskan sisa rintik hujan dari payungnya. Rambutnya sebahu, dan matanya memancarkan kehangatan yang kontras dengan dinginnya udara sore itu.",
+          "Senja. Nama yang kelak Aksara eja dalam setiap baris puisinya."
+        ]
       },
-      { 
-        id: 2, 
-        title: "Melodi yang Tertinggal", 
+      {
+        id: 2,
+        title: "Melodi yang Tertinggal",
         content: [
-          "Beberapa minggu berlalu sejak sore itu. Aksara dan Senja mulai sering berbagi meja di sudut yang sama, dekat jendela yang menghadap ke taman kecil dengan pohon magnolia. Kadang mereka berbincang, kadang hanya ditemani denting sendok teh dan alunan musik instrumen yang sengaja diputar oleh pemilik kedai, seorang pria tua berkacamata tebal yang jarang tersenyum namun selalu menyajikan kopi terbaik di kota itu.",
-          "'Apa yang biasanya kamu tulis di buku kecil itu?' tanya Senja pada suatu petang, memecah keheningan di antara mereka. Sinar matahari yang masuk melalui kaca jendela memantulkan warna keemasan pada rambutnya, membuat Aksara terdiam sejenak sebelum menjawab.",
-          "Aksara tersenyum tipis, menutup buku bersampul kulit yang sudah usang itu. 'Hanya pecahan pikiran,' jawabnya pelan. 'Tentang hal-hal yang terlalu bising jika diucapkan, tapi terlalu indah jika dilupakan. Tentang bunyi-bunyi yang tidak terdengar oleh telinga, tapi terasa oleh hati.'",
-          "Senja menatapnya lamat-lamat, seolah mencoba membaca setiap baris yang tersirat di wajah pemuda di hadapannya. 'Apakah aku ada di dalamnya?' tanyanya lagi, suaranya lebih lembut dari biasanya, seperti bisikan daun-daun yang jatuh di musim gugur."
-        ] 
+          "Beberapa minggu berlalu sejak sore itu. Aksara dan Senja mulai sering berbagi meja. Kadang tanpa kata, hanya ditemani denting sendok teh dan alunan musik instrumen.",
+          "'Apa yang biasanya kamu tulis di buku kecil itu?' tanya Senja pada suatu petang.",
+          "Aksara tersenyum tipis. 'Hanya pecahan pikiran. Tentang hal-hal yang terlalu bising jika diucapkan, tapi terlalu indah jika dilupakan.'",
+          "Senja menatapnya lamat-lamat. 'Apakah aku ada di dalamnya?'"
+        ]
       },
-      { 
-        id: 3, 
-        title: "Jeda", 
+      {
+        id: 3,
+        title: "Jeda",
         content: [
-          "Tidak ada jawaban yang keluar dari mulut Aksara. Hanya senyum kecil yang maknanya menggantung di udara, seperti kabut pagi yang menunggu matahari untuk menyingsing. Suara alunan piano dari pemutar piringan hitam di sudut ruangan seakan mengisi jeda di antara mereka, setiap nada seolah menjadi pengganti kata-kata yang tak terucap.",
-          "Untuk pertama kalinya, Aksara merasa bahwa diam bukanlah sebuah kekosongan. Dalam diam bersama Senja, ia menemukan harmoni yang selama ini ia cari dalam setiap bait puisi, dalam setiap coretan tinta. Seperti dua nada yang berbeda namun membentuk akor sempurna.",
-          "Di luar, senja semakin turun. Langit berubah menjadi palet warna—jingga, ungu, dan merah muda—seolah dunia sedang menulis puisinya sendiri. Dan di dalam kedai yang semakin redup itu, dua jiwa sedang menulis bab baru dari kisah yang bahkan mereka sendiri belum mengerti arahnya.",
-          "Namun itu tidak penting. Yang penting adalah, di ujung senja itu, mereka menemukan sesuatu yang langka: kehadiran yang tidak menuntut penjelasan, keheningan yang tidak meminta pengisi, dan pertemuan yang terasa seperti pulang."
-        ] 
+          "Tidak ada jawaban yang keluar dari mulut Aksara. Hanya senyum kecil yang maknanya menggantung di udara.",
+          "Untuk pertama kalinya, Aksara merasa bahwa diam bukanlah sebuah kekosongan. Dalam diam bersama Senja, ia menemukan harmoni yang selama ini ia cari.",
+          "Di luar, senja semakin turun. Langit berubah menjadi palet warna—jingga, ungu, dan merah muda.",
+          "Dan di dalam kedai yang semakin redup itu, dua jiwa sedang menulis bab baru dari kisah yang bahkan mereka sendiri belum mengerti arahnya."
+        ]
       }
     ];
 
+    const musics = [
+      { id: 1, title: "Rainy Cafe Piano", url: "https://www.youtube.com/watch?v=1zxR2X9uQ6Y" },
+      { id: 2, title: "Cinematic Music", url: "https://www.youtube.com/watch?v=bNNXm-fXz6o" },
+      { id: 3, title: "Cello & Piano", url: "https://www.youtube.com/watch?v=wX-yA14u2E4" }
+    ];
+
     // State
-    let currentChapterIdx = 0;
+    let currentIdx = 0;
+    let fontSize = 0; // -2 to +3
     let isDark = false;
-    let fontSizeLevel = 0;
-    let sidebarOpen = false;
-    let musicMenuOpen = false;
-    let currentMusicId = null;
-    let isMusicPlaying = false;
-    let youtubePlayer = null;
-    let playerReady = false;
-    let pendingVideoId = null;
     let isAnimating = false;
+    let currentMusic = null;
+    let isPlaying = false;
 
-    const FONT_SIZE_BASE = 18;
-    const FONT_SIZE_STEP = 2;
+    // DOM Elements
+    const pageView = document.getElementById('pageView');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const musicDropdown = document.getElementById('musicDropdown');
 
-    function extractVideoId(url) {
-      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-      const match = url.match(regExp);
-      return (match && match[2].length === 11) ? match[2] : null;
-    }
-
+    // Render Functions
     function getFontSize() {
-      return FONT_SIZE_BASE + (fontSizeLevel * FONT_SIZE_STEP);
+      return 18 + (fontSize * 2);
     }
 
-    function generateContent(chapterIdx) {
-      const chapter = chapters[chapterIdx];
-      const showCover = (chapterIdx === 0);
-      const fontSize = getFontSize();
+    function renderContent() {
+      const chapter = chapters[currentIdx];
+      const isCover = currentIdx === 0;
       
       let html = '';
       
-      if (showCover) {
+      if (isCover) {
         html += `
-          <div class="book-cover-section">
-            <div class="cover-wrapper">
-              <img src="${bookInfo.coverImageUrl}" alt="Cover ${bookInfo.title}" class="cover-img">
-            </div>
-            <h1 class="book-title-main">${escapeHtml(bookInfo.title)}</h1>
-            <p class="book-author">oleh ${escapeHtml(bookInfo.author)}</p>
-            <div class="synopsis-card">
+          <div class="cover-section">
+            <img src="${bookInfo.cover}" alt="Cover" class="cover-img">
+            <h1 class="main-title">${bookInfo.title}</h1>
+            <p class="author">oleh ${bookInfo.author}</p>
+            <div class="synopsis">
               <div class="synopsis-label">Sinopsis</div>
-              <p class="synopsis-text">${escapeHtml(bookInfo.synopsis)}</p>
+              <p>${bookInfo.synopsis}</p>
             </div>
           </div>
         `;
       }
       
-      const paragraphsHtml = chapter.content.map(p => `<p>${escapeHtml(p)}</p>`).join('');
-      
       html += `
-        <article class="chapter-container">
-          <header class="chapter-header">
-            <div class="chapter-number">Bab ${chapter.id}</div>
-            <h2 class="chapter-title">${escapeHtml(chapter.title.replace(`Bab ${chapter.id}: `, ''))}</h2>
-          </header>
-          <div class="prose-novel" style="font-size: ${fontSize}px;">
-            ${paragraphsHtml}
+        <article>
+          ${!isCover ? `
+            <header class="chapter-header">
+              <div class="chapter-num">Bab ${chapter.id}</div>
+              <h2 class="chapter-title">${chapter.title}</h2>
+            </header>
+          ` : '<div style="height: 40px;"></div>'}
+          <div class="prose" style="font-size: ${getFontSize()}px;">
+            ${chapter.content.map(p => `<p>${p}</p>`).join('')}
           </div>
         </article>
+      `;
+      
+      html += `
+        <nav class="nav-bar">
+          <button class="nav-btn" id="prevBtn" ${currentIdx === 0 ? 'disabled' : ''}>
+            <i class="fas fa-arrow-left"></i> Sebelumnya
+          </button>
+          <span class="page-num">${currentIdx + 1} / ${chapters.length}</span>
+          <button class="nav-btn" id="nextBtn" ${currentIdx === chapters.length - 1 ? 'disabled' : ''}>
+            Selanjutnya <i class="fas fa-arrow-right"></i>
+          </button>
+        </nav>
       `;
       
       return html;
     }
 
-    function generateNavButtons() {
-      return `
-        <div class="chapter-nav" id="chapterNav">
-          <button id="prevChapterBtn" class="nav-btn prev" ${currentChapterIdx === 0 ? 'disabled' : ''}>
-            <i class="fas fa-arrow-left"></i> Sebelumnya
-          </button>
-          <span class="chapter-indicator">${currentChapterIdx + 1} dari ${chapters.length}</span>
-          <button id="nextChapterBtn" class="nav-btn" ${currentChapterIdx === chapters.length - 1 ? 'disabled' : ''}>
-            Selanjutnya <i class="fas fa-arrow-right"></i>
-          </button>
-        </div>
-      `;
-    }
-
-    // Fungsi utama untuk page turn animation
-    function navigateChapter(direction) {
+    function updatePage(direction = 0) {
       if (isAnimating) return;
       
-      const newIdx = currentChapterIdx + direction;
-      if (newIdx < 0 || newIdx >= chapters.length) return;
+      const oldContent = pageView.querySelector('.page-content');
+      
+      // Create new content
+      const newDiv = document.createElement('div');
+      newDiv.className = 'page-content animating-in' + (direction < 0 ? ' prev' : '');
+      newDiv.innerHTML = renderContent();
+      
+      // Mark old as exiting
+      if (oldContent) {
+        oldContent.classList.add('animating-out');
+        oldContent.classList.add(direction > 0 ? 'next' : 'prev');
+      }
+      
+      pageView.appendChild(newDiv);
+      
+      // Trigger animation
+      requestAnimationFrame(() => {
+        newDiv.classList.remove('animating-in');
+        
+        // Cleanup after animation
+        setTimeout(() => {
+          if (oldContent) oldContent.remove();
+          attachEvents();
+          isAnimating = false;
+        }, 250);
+      });
       
       isAnimating = true;
-      
-      const pageWrapper = document.getElementById('pageWrapper');
-      const currentPage = document.getElementById('pageContent');
-      const mainContent = document.getElementById('mainContent');
-      
-      // Simpan konten halaman saat ini
-      const currentContent = mainContent.innerHTML;
-      
-      // Buat halaman exit (yang akan ditutup)
-      const exitPage = document.createElement('div');
-      exitPage.className = 'page-exit' + (direction < 0 ? ' reverse' : '');
-      exitPage.innerHTML = `
-        <div class="content-inner">${currentContent}</div>
-        <div class="page-shadow"></div>
-      `;
-      
-      // Update index
-      currentChapterIdx = newIdx;
-      
-      // Generate konten baru
-      const newContent = generateContent(currentChapterIdx) + generateNavButtons();
-      
-      // Setup halaman baru
-      const newPage = document.createElement('div');
-      newPage.className = 'page-current' + (direction < 0 ? ' reverse' : '');
-      newPage.id = 'pageContent';
-      newPage.innerHTML = `
-        <div class="content-inner" id="mainContent">${newContent}</div>
-        <div class="page-shadow"></div>
-      `;
-      
-      // Clear dan setup wrapper
-      pageWrapper.innerHTML = '';
-      pageWrapper.appendChild(exitPage);
-      pageWrapper.appendChild(newPage);
-      
-      // Attach events ke tombol navigasi baru
-      attachNavEvents();
-      
-      // Scroll ke atas
+      updateSidebar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function attachEvents() {
+      document.getElementById('prevBtn')?.addEventListener('click', () => {
+        if (currentIdx > 0) {
+          currentIdx--;
+          updatePage(-1);
+        }
+      });
       
-      // Cleanup setelah animasi selesai
-      setTimeout(() => {
-        exitPage.remove();
-        newPage.classList.remove('reverse');
-        isAnimating = false;
-        updateSidebarHighlight();
-      }, 800);
+      document.getElementById('nextBtn')?.addEventListener('click', () => {
+        if (currentIdx < chapters.length - 1) {
+          currentIdx++;
+          updatePage(1);
+        }
+      });
     }
 
-    function attachNavEvents() {
-      const prevBtn = document.getElementById('prevChapterBtn');
-      const nextBtn = document.getElementById('nextChapterBtn');
-      
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => navigateChapter(-1));
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => navigateChapter(1));
-      }
-    }
-
-    function renderInitial() {
-      const mainContent = document.getElementById('mainContent');
-      mainContent.innerHTML = generateContent(currentChapterIdx) + generateNavButtons();
-      attachNavEvents();
-      renderSidebarList();
-      renderMusicDropdown();
-    }
-
-    function renderSidebarList() {
-      const sidebarList = document.getElementById('chapterListSidebar');
-      const html = chapters.map((ch, idx) => `
-        <button class="chapter-item ${idx === currentChapterIdx ? 'active' : ''}" data-chapter-index="${idx}">
-          <div style="font-size: 0.75rem; opacity: 0.7; margin-bottom: 0.25rem;">Bab ${ch.id}</div>
-          <div style="font-weight: 500;">${escapeHtml(ch.title.replace(`Bab ${ch.id}: `, ''))}</div>
+    function renderSidebar() {
+      const list = document.getElementById('chapterList');
+      list.innerHTML = chapters.map((ch, i) => `
+        <button class="chapter-item ${i === currentIdx ? 'active' : ''}" data-idx="${i}">
+          <small>Bab ${ch.id}</small>
+          <div>${ch.title}</div>
         </button>
       `).join('');
-      sidebarList.innerHTML = html;
       
-      sidebarList.querySelectorAll('.chapter-item').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const idx = parseInt(btn.dataset.chapterIndex);
-          if (!isNaN(idx) && idx !== currentChapterIdx && !isAnimating) {
-            const direction = idx > currentChapterIdx ? 1 : -1;
-            // Jump ke chapter tertentu
-            while (currentChapterIdx !== idx && !isAnimating) {
-              navigateChapter(direction);
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+      list.querySelectorAll('.chapter-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.idx);
+          if (idx !== currentIdx) {
+            const dir = idx > currentIdx ? 1 : -1;
+            currentIdx = idx;
+            updatePage(dir);
             closeSidebar();
           }
         });
       });
     }
 
-    function updateSidebarHighlight() {
-      renderSidebarList();
+    function updateSidebar() {
+      renderSidebar();
     }
 
-    function renderMusicDropdown() {
-      const container = document.getElementById('musicListContainer');
-      const itemsHtml = backgroundMusics.map(music => {
-        const isActive = (currentMusicId === music.id);
-        const isPlaying = isActive && isMusicPlaying;
-        const icon = isPlaying ? 'fa-pause' : 'fa-play';
-        
-        return `
-          <div class="music-item ${isActive ? 'active-track' : ''}" data-music-id="${music.id}">
-            <span class="music-item-title">${escapeHtml(music.title)}</span>
-            <button class="music-control" data-id="${music.id}" data-url="${music.youtubeUrl}">
-              <i class="fas ${icon}"></i>
-            </button>
-          </div>
-        `;
-      }).join('');
+    function renderMusic() {
+      const container = document.getElementById('musicList');
+      container.innerHTML = musics.map(m => `
+        <div class="music-item ${currentMusic === m.id ? 'active' : ''}" data-id="${m.id}">
+          <span>${m.title}</span>
+          <i class="fas ${currentMusic === m.id && isPlaying ? 'fa-pause' : 'fa-play'}"></i>
+        </div>
+      `).join('');
       
-      container.innerHTML = itemsHtml;
-      
-      container.querySelectorAll('.music-control').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const musicId = parseInt(btn.dataset.id);
-          const url = btn.dataset.url;
-          handleMusicToggle(musicId, url);
+      container.querySelectorAll('.music-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const id = parseInt(item.dataset.id);
+          if (currentMusic === id) {
+            isPlaying = !isPlaying;
+          } else {
+            currentMusic = id;
+            isPlaying = true;
+          }
+          renderMusic();
         });
       });
     }
 
-    function handleMusicToggle(musicId, url) {
-      const musicObj = backgroundMusics.find(m => m.id === musicId);
-      if (!musicObj) return;
-      
-      if (currentMusicId === musicId && youtubePlayer && playerReady) {
-        if (isMusicPlaying) {
-          youtubePlayer.pauseVideo();
-          isMusicPlaying = false;
-        } else {
-          youtubePlayer.playVideo();
-          isMusicPlaying = true;
-        }
-      } else {
-        const videoId = extractVideoId(url);
-        if (videoId && youtubePlayer && playerReady) {
-          youtubePlayer.loadVideoById(videoId);
-          youtubePlayer.playVideo();
-          currentMusicId = musicId;
-          isMusicPlaying = true;
-        } else if (videoId && !playerReady) {
-          pendingVideoId = videoId;
-          currentMusicId = musicId;
-          isMusicPlaying = true;
-        }
-      }
-      updateMusicUI();
-      renderMusicDropdown();
-    }
-
-    function updateMusicUI() {
-      const musicIcon = document.getElementById('musicIcon');
-      const musicBtn = document.getElementById('musicMenuBtn');
-      
-      if (isMusicPlaying && currentMusicId !== null) {
-        musicBtn.classList.add('active');
-      } else {
-        musicBtn.classList.remove('active');
-      }
-    }
-
-    function increaseFont() {
-      if (fontSizeLevel < 3) {
-        fontSizeLevel++;
-        refreshContent();
-      }
-    }
-
-    function decreaseFont() {
-      if (fontSizeLevel > -2) {
-        fontSizeLevel--;
-        refreshContent();
-      }
-    }
-
-    function refreshContent() {
-      const mainContent = document.getElementById('mainContent');
-      mainContent.innerHTML = generateContent(currentChapterIdx) + generateNavButtons();
-      attachNavEvents();
-    }
-
-    function toggleDarkMode() {
-      isDark = !isDark;
-      document.body.classList.toggle('dark', isDark);
-      const themeIcon = document.getElementById('themeIcon');
-      themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-    }
-
+    // Sidebar Controls
     function openSidebar() {
-      sidebarOpen = true;
-      document.getElementById('sidebarOverlay').classList.add('open');
+      sidebarOverlay.classList.add('open');
     }
 
     function closeSidebar() {
-      sidebarOpen = false;
-      document.getElementById('sidebarOverlay').classList.remove('open');
+      sidebarOverlay.classList.remove('open');
     }
 
-    function toggleMusicMenu(e) {
+    // Event Listeners
+    document.getElementById('menuBtn').addEventListener('click', openSidebar);
+    document.getElementById('closeSidebar').addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', (e) => {
+      if (e.target === sidebarOverlay) closeSidebar();
+    });
+
+    // Music Dropdown
+    document.getElementById('musicBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      musicMenuOpen = !musicMenuOpen;
-      const dropdown = document.getElementById('musicDropdown');
-      dropdown.classList.toggle('open', musicMenuOpen);
-      if (musicMenuOpen) renderMusicDropdown();
-    }
+      musicDropdown.classList.toggle('open');
+      if (musicDropdown.classList.contains('open')) renderMusic();
+    });
 
-    function closeMusicMenuOnClickOutside(e) {
-      const menuBtn = document.getElementById('musicMenuBtn');
-      const dropdown = document.getElementById('musicDropdown');
-      if (musicMenuOpen && !dropdown.contains(e.target) && !menuBtn.contains(e.target)) {
-        musicMenuOpen = false;
-        dropdown.classList.remove('open');
+    document.addEventListener('click', (e) => {
+      if (!musicDropdown.contains(e.target) && !document.getElementById('musicBtn').contains(e.target)) {
+        musicDropdown.classList.remove('open');
+      }
+    });
+
+    // Font Size
+    document.getElementById('fontUp').addEventListener('click', () => {
+      if (fontSize < 3) {
+        fontSize++;
+        refreshContent();
+      }
+    });
+
+    document.getElementById('fontDown').addEventListener('click', () => {
+      if (fontSize > -2) {
+        fontSize--;
+        refreshContent();
+      }
+    });
+
+    function refreshContent() {
+      const content = pageView.querySelector('.page-content');
+      if (content) {
+        content.innerHTML = renderContent();
+        attachEvents();
       }
     }
 
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    // YouTube Player
-    function onYouTubeIframeAPIReady() {
-      const playerDiv = document.createElement('div');
-      playerDiv.id = 'youtube-player';
-      playerDiv.style.display = 'none';
-      document.body.appendChild(playerDiv);
-      
-      youtubePlayer = new YT.Player('youtube-player', {
-        height: '0',
-        width: '0',
-        videoId: '',
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          disablekb: 1,
-          loop: 1,
-          modestbranding: 1,
-          playsinline: 1
-        },
-        events: {
-          onReady: (event) => {
-            playerReady = true;
-            youtubePlayer.setVolume(40);
-            if (pendingVideoId) {
-              youtubePlayer.loadVideoById(pendingVideoId);
-              youtubePlayer.playVideo();
-              pendingVideoId = null;
-              isMusicPlaying = true;
-              updateMusicUI();
-            }
-          },
-          onStateChange: (event) => {
-            if (event.data === YT.PlayerState.ENDED) {
-              if (currentMusicId) youtubePlayer.playVideo();
-            }
-            if (event.data === YT.PlayerState.PLAYING) {
-              isMusicPlaying = true;
-              updateMusicUI();
-              renderMusicDropdown();
-            } else if (event.data === YT.PlayerState.PAUSED) {
-              isMusicPlaying = false;
-              updateMusicUI();
-              renderMusicDropdown();
-            }
-          }
-        }
-      });
-    }
-    
-    window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
-
-    // Initialization
-    document.addEventListener('DOMContentLoaded', () => {
-      renderInitial();
-      
-      // Event listeners
-      document.getElementById('sidebarToggleBtn').addEventListener('click', openSidebar);
-      document.getElementById('closeSidebarBtn').addEventListener('click', closeSidebar);
-      document.getElementById('themeToggleBtn').addEventListener('click', toggleDarkMode);
-      document.getElementById('increaseFontBtn').addEventListener('click', increaseFont);
-      document.getElementById('decreaseFontBtn').addEventListener('click', decreaseFont);
-      document.getElementById('musicMenuBtn').addEventListener('click', toggleMusicMenu);
-      
-      document.getElementById('sidebarOverlay').addEventListener('click', (e) => {
-        if (e.target.classList.contains('sidebar-backdrop')) closeSidebar();
-      });
-      
-      document.addEventListener('click', closeMusicMenuOnClickOutside);
-      
-      // Keyboard navigation
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft' && !sidebarOpen && !isAnimating) navigateChapter(-1);
-        if (e.key === 'ArrowRight' && !sidebarOpen && !isAnimating) navigateChapter(1);
-        if (e.key === 'Escape') {
-          closeSidebar();
-          if (musicMenuOpen) {
-            musicMenuOpen = false;
-            document.getElementById('musicDropdown').classList.remove('open');
-          }
-        }
-      });
+    // Theme
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      isDark = !isDark;
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
     });
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' && !sidebarOverlay.classList.contains('open')) {
+        if (currentIdx > 0) {
+          currentIdx--;
+          updatePage(-1);
+        }
+      }
+      if (e.key === 'ArrowRight' && !sidebarOverlay.classList.contains('open')) {
+        if (currentIdx < chapters.length - 1) {
+          currentIdx++;
+          updatePage(1);
+        }
+      }
+      if (e.key === 'Escape') {
+        closeSidebar();
+        musicDropdown.classList.remove('open');
+      }
+    });
+
+    // Prevent cache - force reload on version change
+    if ('caches' in window) {
+      caches.keys().then(names => {
+        names.forEach(name => caches.delete(name));
+      });
+    }
+
+    // Init
+    renderSidebar();
+    updatePage(0);
   </script>
 </body>
 </html>
