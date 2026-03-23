@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <title>Gema Di Ujung Senja</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-primary: #fdfbf7;
+      --bg-secondary: #f8f5f0;
+      --bg-tertiary: #f0ebe3;
+      --text-primary: #2a2420;
+      --text-secondary: #6b6358;
+      --text-tertiary: #8f8679;
+      --accent-primary: #a67c52;
+      --accent-secondary: #d4a574;
+      --border-light: #e8e3db;
+      --border-medium: #d4cfc4;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+      
+      --font-body: 'Crimson Text', Georgia, serif;
+      --font-display: 'Playfair Display', serif;
+      --font-elegant: 'Cormorant Garamond', serif;
+      
+      --transition-fast: 0.2s ease;
+      --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body.dark {
+      --bg-primary: #161412;
+      --bg-secondary: #1f1c18;
+      --bg-tertiary: #2a2520;
+      --text-primary: #e8e4dc;
+      --text-secondary: #b8b0a4;
+      --text-tertiary: #8f8679;
+      --accent-primary: #d4a574;
+      --accent-secondary: #a67c52;
+      --border-light: #3a3530;
+      --border-medium: #4a433c;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--accent-secondary);
+      color: white;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 18px;
+      line-height: 1.8;
+      overflow-x: hidden;
+      transition: background var(--transition-smooth), color var(--transition-smooth);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-medium);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    /* Header dengan glass effect */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: rgba(253, 251, 247, 0.92);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 1000;
+      transition: all var(--transition-smooth);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    body.dark .header {
+      background: rgba(22, 20, 18, 0.92);
+    }
+
+    .header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .book-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+      position: relative;
+      font-size: 16px;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: translateY(0);
+    }
+
+    .icon-btn.active {
+      color: var(--accent-primary);
+      background: var(--bg-tertiary);
+    }
+
+    /* Tooltip */
+    .icon-btn::after {
+      content: attr(title);
+      position: absolute;
+      bottom: -35px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all var(--transition-fast);
+      font-family: var(--font-body);
+    }
+
+    .icon-btn:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 96px 32px 60px;
+      position: relative;
+    }
+
+    /* Decorative Elements */
+    .ornament {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+      margin: 40px auto;
+      position: relative;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: '◆';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-primary);
+      font-size: 8px;
+    }
+
+    .ornament::before { left: -15px; }
+    .ornament::after { right: -15px; }
+
+    /* Page View */
+    .page-view {
+      position: relative;
+      min-height: 70vh;
+    }
+
+    .page-content {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), 
+                  transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: opacity, transform;
+    }
+
+    .page-content.animating-out {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .page-content.animating-out.next {
+      transform: translateX(-40px);
+    }
+
+    .page-content.animating-out.prev {
+      transform: translateX(40px);
+    }
+
+    .page-content.animating-in {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+
+    .page-content.animating-in.prev {
+      transform: translateX(-40px);
+    }
+
+    /* Cover Section */
+    .cover-section {
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    .cover-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 40px;
+    }
+
+    .cover-img {
+      width: 220px;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid var(--border-light);
+    }
+
+    .cover-wrapper:hover .cover-img {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .cover-glow {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, var(--accent-secondary), transparent 70%);
+      opacity: 0.15;
+      filter: blur(40px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .main-title {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .author {
+      font-family: var(--font-elegant);
+      font-size: 1.2rem;
+      color: var(--text-tertiary);
+      font-style: italic;
+      margin-bottom: 50px;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    .synopsis {
+      background: var(--bg-secondary);
+      padding: 32px;
+      border-radius: 16px;
+      text-align: left;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .synopsis::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 120px;
+      color: var(--border-medium);
+      font-family: Georgia, serif;
+      opacity: 0.3;
+      line-height: 1;
+    }
+
+    .synopsis:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .synopsis-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-primary);
+      margin-bottom: 16px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .synopsis p {
+      position: relative;
+      z-index: 1;
+      line-height: 1.9;
+      color: var(--text-secondary);
+    }
+
+    /* Chapter Styles */
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 50px;
+      padding-bottom: 30px;
+      position: relative;
+    }
+
+    .chapter-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+    }
+
+    .chapter-num {
+      font-size: 0.8rem;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .chapter-num::before,
+    .chapter-num::after {
+      content: '—';
+      color: var(--accent-secondary);
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    /* Prose Styling */
+    .prose {
+      font-size: 1.18rem;
+      line-height: 2;
+      text-align: justify;
+      hyphens: auto;
+      color: var(--text-primary);
+    }
+
+    .prose p {
+      margin-bottom: 1.8em;
+      text-indent: 2.5em;
+    }
+
+    .prose p:first-child {
+      text-indent: 0;
+    }
+
+    .prose p:first-child::first-letter {
+      font-family: var(--font-display);
+      font-size: 4.5em;
+      float: left;
+      line-height: 0.85;
+      margin: 0.08em 0.12em 0 0;
+      color: var(--accent-primary);
+      font-weight: 700;
+      text-shadow: 2px 2px 0 var(--accent-secondary);
+    }
+
+    /* Navigation Bar */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border-light);
+      gap: 16px;
+    }
+
+    .nav-btn {
+      padding: 12px 24px;
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all var(--transition-smooth);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--bg-tertiary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+
+    .page-num {
+      font-size: 0.9rem;
+      color: var(--text-tertiary);
+      font-weight: 600;
+      padding: 8px 16px;
+      background: var(--bg-secondary);
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    /* Sidebar */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-smooth);
+    }
+
+    .sidebar-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 340px;
+      background: var(--bg-primary);
+      transform: translateX(-100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 24px;
+      overflow-y: auto;
+      z-index: 2001;
+      border-right: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sidebar-overlay.open .sidebar {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .sidebar-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chapter-item {
+      padding: 16px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      color: var(--text-secondary);
+      width: 100%;
+      font-family: var(--font-body);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent-primary);
+      transform: scaleY(0);
+      transition: transform var(--transition-fast);
+    }
+
+    .chapter-item:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border-color: var(--border-light);
+      transform: translateX(4px);
+    }
+
+    .chapter-item:hover::before {
+      transform: scaleY(1);
+    }
+
+    .chapter-item.active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: white;
+      border-color: transparent;
+      box-shadow: var(--shadow-md);
+    }
+
+    .chapter-item.active::before {
+      transform: scaleY(1);
+      background: white;
+    }
+
+    .chapter-item small {
+      display: block;
+      font-size: 0.7rem;
+      opacity: 0.8;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    .chapter-item .chapter-title-text {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: absolute;
+      top: 52px;
+      right: 0;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      min-width: 280px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      z-index: 1500;
+    }
+
+    .dropdown.open {
+      display: block;
+      animation: dropdownFade 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes dropdownFade {
+      from { 
+        opacity: 0; 
+        transform: translateY(-12px) scale(0.95); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+      }
+    }
+
+    .dropdown-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .music-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+    }
+
+    .music-item:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--border-light);
+      transform: translateX(4px);
+    }
+
+    .music-item.active {
+      color: var(--accent-primary);
+      background: var(--bg-tertiary);
+      border-color: var(--accent-primary);
+    }
+
+    .music-item span {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .music-item i {
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    /* Progress Bar */
+    .reading-progress {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      z-index: 999;
+      transform-origin: left;
+      transition: transform 0.1s ease-out;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header {
+        padding: 0 16px;
+        height: 56px;
+      }
+
+      .book-title {
+        font-size: 1rem;
+      }
+
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+      }
+
+      .icon-btn::after {
+        display: none;
+      }
+
+      .main-container {
+        padding: 80px 20px 40px;
+      }
+
+      .main-title {
+        font-size: 2rem;
+      }
+
+      .author {
+        font-size: 1rem;
+      }
+
+      .chapter-title {
+        font-size: 1.6rem;
+      }
+
+      .prose {
+        font-size: 1.05rem;
+        text-align: left;
+        line-height: 1.85;
+      }
+
+      .prose p:first-child::first-letter {
+        font-size: 3.5em;
+      }
+
+      .cover-img {
+        width: 180px;
+        height: 270px;
+      }
+
+      .sidebar {
+        width: 280px;
+      }
+
+      .nav-bar {
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        flex: 1;
+        min-width: 120px;
+        justify-content: center;
+      }
+
+      .page-num {
+        order: -1;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        font-size: 16px;
+      }
+
+      .main-title {
+        font-size: 1.6rem;
+      }
+
+      .synopsis {
+        padding: 24px 20px;
+      }
+
+      .dropdown {
+        min-width: 240px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .header,
+      .nav-bar,
+      .sidebar,
+      .sidebar-overlay {
+        display: none !important;
+      }
+
+      .main-container {
+        max-width: 100%;
+        padding: 20px;
+      }
+
+      .prose {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="header" id="header">
+    <div class="header-left">
+      <button class="icon-btn" id="menuBtn" title="Daftar Isi">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="book-title">Gema Di Ujung Senja</span>
+    </div>
+    <div class="header-right">
+      <div style="position: relative;">
+        <button class="icon-btn" id="musicBtn" title="Musik Latar">
+          <i class="fas fa-music"></i>
+        </button>
+        <div class="dropdown" id="musicDropdown">
+          <div class="dropdown-title">🎵 Musik Latar</div>
+          <div id="musicList"></div>
+        </div>
+      </div>
+      <button class="icon-btn" id="fontDown" title="Perkecil Teks">
+        <i class="fas fa-font" style="font-size: 12px;"></i>
+      </button>
+      <button class="icon-btn" id="fontUp" title="Perbesar Teks">
+        <i class="fas fa-font" style="font-size: 16px;"></i>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="Ganti Tema">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="page-view" id="pageView"></div>
+  </main>
+
+  <div class="sidebar-overlay" id="sidebarOverlay">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Daftar Isi</h2>
+        <button class="icon-btn" id="closeSidebar" title="Tutup">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
+    </aside>
+  </div>
+
+  <script>
+    // ============================================
+    // DATA BUKU
+    // ============================================
+    const bookInfo = {
+      title: "Gema Di Ujung Senja",
+      author: "Arimbi Kusuma",
+      synopsis: "Di sebuah kota kecil yang perlahan dilupakan waktu, Senja dan Aksara menemukan makna dari setiap kata yang tak pernah terucap. Sebuah kisah tentang kenangan yang menghangat, kerinduan yang mengendap, dan melodi yang menyatukan dua jiwa dalam harmoni sunyi.",
+      cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400"
+    };
+
+    const chapters = [
+      {
+        id: 1,
+        title: "Pertemuan Pertama",
+        content: [
+          "Angin sore itu berhembus pelan, membawa aroma petrichor dari hujan yang baru saja reda. Di sudut sebuah kedai kopi tua dengan meja kayu yang penuh cerita, Aksara duduk termenung sambil memandangi cangkir kopinya yang mulai mendingin.",
+          "Ia tak pernah menyangka bahwa di hari yang tampak begitu biasa ini—dengan langit abu-abu dan jalan basah yang berkilau—ia akan bertemu dengan seseorang yang kelak mengubah seluruh alur kehidupannya, mengisi ruang-ruang kosong yang bahkan tak ia sadari ada.",
+          "Lonceng di atas pintu bergemerincing lembut. Seorang gadis masuk, mengibaskan sisa rintik hujan dari payung lusuhnya. Rambutnya sebahu dengan warna cokelat hangat, dan matanya memancarkan kehangatan yang sangat kontras dengan dinginnya udara sore yang menggigit.",
+          "Senja. Nama yang kelak Aksara eja dalam setiap baris puisinya, dalam setiap helaan nafas di antara kata-kata yang ia tulis. Nama yang menjadi judul dari bab terbaik dalam hidupnya."
+        ]
+      },
+      {
+        id: 2,
+        title: "Melodi yang Tertinggal",
+        content: [
+          "Beberapa minggu berlalu sejak sore itu. Aksara dan Senja mulai sering berbagi meja yang sama, duduk di sudut dekat jendela besar yang menghadap ke taman kota. Kadang tanpa kata, hanya ditemani denting sendok teh dan alunan musik instrumen dari speaker tua kedai.",
+          "'Apa yang biasanya kamu tulis di buku kecil itu?' tanya Senja pada suatu petang, ketika cahaya emas senja mulai menerobos awan tipis dan menerangi wajah Aksara dengan hangat.",
+          "Aksara tersenyum tipis, menutup bukunya perlahan. 'Hanya pecahan pikiran. Tentang hal-hal yang terlalu bising jika diucapkan dengan suara keras, tapi terlalu indah jika dibiarkan menguap begitu saja dalam keheningan.'",
+          "Senja menatapnya lamat-lamat, dengan pandangan yang sulit diartikan. Matanya berbinar penuh rasa ingin tahu. 'Apakah... aku ada di dalam tulisan-tulisan itu?'"
+        ]
+      },
+      {
+        id: 3,
+        title: "Jeda",
+        content: [
+          "Tidak ada jawaban yang keluar dari mulut Aksara. Hanya senyum kecil yang maknanya menggantung di udara, seperti nada terakhir dari sebuah lagu yang belum sepenuhnya berakhir—meninggalkan kesan, menunggu resolusi.",
+          "Untuk pertama kalinya dalam hidupnya yang selalu dipenuhi kata-kata, Aksara merasa bahwa diam bukanlah sebuah kekosongan yang menakutkan. Dalam diam bersama Senja, di antara teguk kopi dan pandangan yang sesekali bertemu, ia menemukan harmoni yang selama ini ia cari dalam setiap metafora.",
+          "Di luar jendela, senja semakin turun dengan anggunnya. Langit berubah menjadi palet warna yang memukau—jingga keemasan, ungu muda yang lembut, dan merah muda yang malu-malu, semuanya berbaur dalam kanvas sempurna di atas kota.",
+          "Dan di dalam kedai yang semakin redup itu, diterangi hanya oleh lampu-lampu kecil yang mulai menyala satu per satu, dua jiwa sedang menulis bab baru dari sebuah kisah yang bahkan mereka sendiri belum mengerti arahnya—tapi keduanya tahu, ini adalah sesuatu yang indah."
+        ]
+      },
+      {
+        id: 4,
+        title: "Kata yang Tertukar",
+        content: [
+          "Hari-hari berlalu seperti halaman buku yang terus berganti. Aksara dan Senja kini memiliki ritual rutin—bertemu setiap Rabu sore di kedai yang sama, di meja yang sama, dengan dua cangkir yang sama. Cappuccino untuk Senja, americano untuk Aksara.",
+          "'Kamu tahu apa yang paling aku sukai dari kata-kata?' Senja bertanya sambil mengaduk kopinya perlahan, menciptakan pusaran kecil di dalam cangkir. 'Bahwa mereka bisa menyimpan waktu. Saat kita menuliskannya, itu seperti kita menangkap momen dan menahannya agar tidak pergi.'",
+          "Aksara mengangguk, jemarinya bermain-main dengan pulpen di tangannya. 'Tapi kadang kata-kata juga bisa mengkhianati perasaan. Ada kalanya apa yang kita rasakan terlalu besar untuk ditampung dalam kalimat, terlalu dalam untuk dijangkau oleh metafora seindah apapun.'",
+          "'Lalu bagaimana?' tanya Senja lembut. 'Bagaimana caramu mengatakan sesuatu yang tak bisa dikatakan?' Matanya menatap Aksara dengan intensitas yang membuat jantungnya berdetak lebih cepat."
+        ]
+      },
+      {
+        id: 5,
+        title: "Hujan Pertama",
+        content: [
+          "Hujan turun tiba-tiba sore itu, seperti langit yang tumpah tanpa peringatan. Mereka berdua terjebak di halte bus tua yang catnya mengelupas, menunggu reda sambil mendengarkan simfoni tetesan air di atap seng.",
+          "'Aku selalu suka hujan,' ujar Senja, mengulurkan tangannya ke luar, membiarkan air membasahi telapak tangannya. 'Rasanya seperti dunia sedang membersihkan dirinya sendiri, memulai dari awal lagi.'",
+          "Aksara memperhatikannya dalam diam. Cara rambutnya sedikit basah di ujung, cara ia tersenyum pada hujan seperti menyapa teman lama, cara matanya memantulkan cahaya kelabu langit. Semua itu meresap dalam ingatannya seperti tinta di atas kertas.",
+          "'Senja,' panggilnya pelan. Gadis itu menoleh. 'Terima kasih sudah mengisi halaman-halaman kosong dalam hidupku.' Kata-kata itu keluar begitu saja, tanpa disunting, tanpa dipoles—mentah dan jujur seperti hujan yang terus membasahi bumi."
+        ]
+      },
+      {
+        id: 6,
+        title: "Epilog: Gema yang Tersisa",
+        content: [
+          "Tahun-tahun berlalu. Kedai kopi tua itu sudah berganti pemilik, meja kayu mereka sudah dilapisi ulang, tapi Aksara masih sering kembali ke sana, membawa buku notes yang sama—kini sudah penuh dengan tulisan.",
+          "Senja kini tinggal di kota lain, mengejar mimpinya menjadi guru musik. Mereka masih bertukar pesan, masih berbagi cerita, tapi tidak sesering dulu. Waktu dan jarak telah mengubah banyak hal, namun tidak semua kenangan bisa dibawa pergi olehnya.",
+          "Di halaman terakhir buku notesnya, Aksara menulis: 'Beberapa orang datang ke dalam hidup kita bukan untuk tinggal selamanya, tapi untuk mengajarkan kita arti dari keindahan yang fana. Senja adalah guruku tentang hal itu.'",
+          "Dan saat ia menutup bukunya, angin sore berhembus lembut melalui jendela terbuka, membawa aroma petrichor yang sudah terlalu familiar—seperti gema dari ujung senja yang tak pernah benar-benar pergi, hanya berpindah tempat dalam memori."
+        ]
+      }
+    ];
+
+    const musics = [
+      { id: 1, title: "Rainy Cafe Piano", url: "https://www.youtube.com/watch?v=1zxR2X9uQ6Y" },
+      { id: 2, title: "Cinematic Strings", url: "https://www.youtube.com/watch?v=bNNXm-fXz6o" },
+      { id: 3, title: "Cello & Piano Duet", url: "https://www.youtube.com/watch?v=wX-yA14u2E4" },
+      { id: 4, title: "Ambient Reading Music", url: "https://www.youtube.com/watch?v=lTRiuFIWV54" }
+    ];
+
+    // ============================================
+    // STATE MANAGEMENT
+    // ============================================
+    let currentIdx = 0;
+    let fontSize = 0;
+    let isDark = false;
+    let isAnimating = false;
+    let currentMusic = null;
+    let isPlaying = false;
+
+    // ============================================
+    // UTILITY FUNCTIONS
+    // ============================================
+    function getFontSize() {
+      return 18 + (fontSize * 2);
+    }
+
+    function updateReadingProgress() {
+      const progress = document.getElementById('readingProgress');
+      const percentage = ((currentIdx + 1) / chapters.length) * 100;
+      progress.style.transform = `scaleX(${percentage / 100})`;
+    }
+
+    function updateHeaderOnScroll() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }
+
+    // ============================================
+    // RENDER FUNCTIONS
+    // ============================================
+    function renderContent() {
+      const chapter = chapters[currentIdx];
+      const isCover = currentIdx === 0;
+      
+      let html = '';
+      
+      if (isCover) {
+        html += `
+          <div class="cover-section">
+            <div class="cover-wrapper">
+              <div class="cover-glow"></div>
+              <img src="${bookInfo.cover}" alt="Cover Buku" class="cover-img">
+            </div>
+            <h1 class="main-title">${bookInfo.title}</h1>
+            <p class="author">oleh ${bookInfo.author}</p>
+            <div class="ornament"></div>
+            <div class="synopsis">
+              <div class="synopsis-label">Sinopsis</div>
+              <p>${bookInfo.synopsis}</p>
+            </div>
+          </div>
+        `;
+      }
+      
+      html += `
+        <article>
+          ${!isCover ? `
+            <header class="chapter-header">
+              <div class="chapter-num">Bab ${chapter.id}</div>
+              <h2 class="chapter-title">${chapter.title}</h2>
+            </header>
+          ` : ''}
+          <div class="prose" style="font-size: ${getFontSize()}px;">
+            ${chapter.content.map(p => `<p>${p}</p>`).join('')}
+          </div>
+          ${!isCover ? '<div class="ornament"></div>' : ''}
+        </article>
+      `;
+      
+      html += `
+        <nav class="nav-bar">
+          <button class="nav-btn" id="prevBtn" ${currentIdx === 0 ? 'disabled' : ''}>
+            <i class="fas fa-chevron-left"></i> Sebelumnya
+          </button>
+          <span class="page-num">${currentIdx + 1} / ${chapters.length}</span>
+          <button class="nav-btn" id="nextBtn" ${currentIdx === chapters.length - 1 ? 'disabled' : ''}>
+            Selanjutnya <i class="fas fa-chevron-right"></i>
+          </button>
+        </nav>
+      `;
+      
+      return html;
+    }
+
+    function updatePage(direction = 0) {
+      if (isAnimating) return;
+      
+      const oldContent = pageView.querySelector('.page-content');
+      const newDiv = document.createElement('div');
+      newDiv.className = 'page-content animating-in' + (direction < 0 ? ' prev' : '');
+      newDiv.innerHTML = renderContent();
+      
+      if (oldContent) {
+        oldContent.classList.add('animating-out');
+        oldContent.classList.add(direction > 0 ? 'next' : 'prev');
+      }
+      
+      pageView.appendChild(newDiv);
+      
+      requestAnimationFrame(() => {
+        newDiv.classList.remove('animating-in');
+        
+        setTimeout(() => {
+          if (oldContent) oldContent.remove();
+          attachEvents();
+          isAnimating = false;
+        }, 350);
+      });
+      
+      isAnimating = true;
+      updateSidebar();
+      updateReadingProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Save progress to localStorage
+      localStorage.setItem('currentChapter', currentIdx);
+    }
+
+    function attachEvents() {
+      document.getElementById('prevBtn')?.addEventListener('click', () => {
+        if (currentIdx > 0) {
+          currentIdx--;
+          updatePage(-1);
+        }
+      });
+      
+      document.getElementById('nextBtn')?.addEventListener('click', () => {
+        if (currentIdx < chapters.length - 1) {
+          currentIdx++;
+          updatePage(1);
+        }
+      });
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById('chapterList');
+      list.innerHTML = chapters.map((ch, i) => `
+        <button class="chapter-item ${i === currentIdx ? 'active' : ''}" data-idx="${i}">
+          <small>Bab ${ch.id}</small>
+          <div class="chapter-title-text">${ch.title}</div>
+        </button>
+      `).join('');
+      
+      list.querySelectorAll('.chapter-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.idx);
+          if (idx !== currentIdx) {
+            const dir = idx > currentIdx ? 1 : -1;
+            currentIdx = idx;
+            updatePage(dir);
+            closeSidebar();
+          }
+        });
+      });
+    }
+
+    function updateSidebar() {
+      renderSidebar();
+    }
+
+    function renderMusic() {
+      const container = document.getElementById('musicList');
+      container.innerHTML = musics.map(m => `
+        <div class="music-item ${currentMusic === m.id ? 'active' : ''}" data-id="${m.id}">
+          <span>${m.title}</span>
+          <i class="fas ${currentMusic === m.id && isPlaying ? 'fa-pause-circle' : 'fa-play-circle'}"></i>
+        </div>
+      `).join('');
+      
+      container.querySelectorAll('.music-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const id = parseInt(item.dataset.id);
+          if (currentMusic === id) {
+            isPlaying = !isPlaying;
+          } else {
+            currentMusic = id;
+            isPlaying = true;
+          }
+          renderMusic();
+          
+          // Update button state
+          const musicBtn = document.getElementById('musicBtn');
+          musicBtn.classList.toggle('active', isPlaying);
+        });
+      });
+    }
+
+    function refreshContent() {
+      const content = pageView.querySelector('.page-content');
+      if (content) {
+        content.innerHTML = renderContent();
+        attachEvents();
+      }
+    }
+
+    // ============================================
+    // SIDEBAR CONTROLS
+    // ============================================
+    function openSidebar() {
+      sidebarOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+      sidebarOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ============================================
+    // EVENT LISTENERS
+    // ============================================
+    document.getElementById('menuBtn').addEventListener('click', openSidebar);
+    document.getElementById('closeSidebar').addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', (e) => {
+      if (e.target === sidebarOverlay) closeSidebar();
+    });
+
+    // Music Dropdown
+    document.getElementById('musicBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      musicDropdown.classList.toggle('open');
+      if (musicDropdown.classList.contains('open')) renderMusic();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!musicDropdown.contains(e.target) && !document.getElementById('musicBtn').contains(e.target)) {
+        musicDropdown.classList.remove('open');
+      }
+    });
+
+    // Font Size Controls
+    document.getElementById('fontUp').addEventListener('click', () => {
+      if (fontSize < 5) {
+        fontSize++;
+        refreshContent();
+        localStorage.setItem('fontSize', fontSize);
+      }
+    });
+
+    document.getElementById('fontDown').addEventListener('click', () => {
+      if (fontSize > -2) {
+        fontSize--;
+        refreshContent();
+        localStorage.setItem('fontSize', fontSize);
+      }
+    });
+
+    // Theme Toggle
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      isDark = !isDark;
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (sidebarOverlay.classList.contains('open') || musicDropdown.classList.contains('open')) {
+        if (e.key === 'Escape') {
+          closeSidebar();
+          musicDropdown.classList.remove('open');
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') {
+        if (currentIdx > 0) {
+          currentIdx--;
+          updatePage(-1);
+        }
+      }
+      
+      if (e.key === 'ArrowRight') {
+        if (currentIdx < chapters.length - 1) {
+          currentIdx++;
+          updatePage(1);
+        }
+      }
+
+      if (e.key === 'Home') {
+        if (currentIdx !== 0) {
+          currentIdx = 0;
+          updatePage(-1);
+        }
+      }
+
+      if (e.key === 'End') {
+        if (currentIdx !== chapters.length - 1) {
+          currentIdx = chapters.length - 1;
+          updatePage(1);
+        }
+      }
+    });
+
+    // Scroll Event
+    window.addEventListener('scroll', updateHeaderOnScroll);
+
+    // Touch Swipe Support (Mobile)
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    pageView.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    pageView.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      if (touchEndX < touchStartX - swipeThreshold) {
+        // Swipe left - next page
+        if (currentIdx < chapters.length - 1) {
+          currentIdx++;
+          updatePage(1);
+        }
+      }
+      if (touchEndX > touchStartX + swipeThreshold) {
+        // Swipe right - previous page
+        if (currentIdx > 0) {
+          currentIdx--;
+          updatePage(-1);
+        }
+      }
+    }
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    function loadSavedSettings() {
+      // Load saved chapter
+      const savedChapter = localStorage.getItem('currentChapter');
+      if (savedChapter !== null) {
+        currentIdx = parseInt(savedChapter);
+      }
+
+      // Load saved font size
+      const savedFontSize = localStorage.getItem('fontSize');
+      if (savedFontSize !== null) {
+        fontSize = parseInt(savedFontSize);
+      }
+
+      // Load saved theme
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        isDark = true;
+        document.body.classList.add('dark');
+        document.getElementById('themeIcon').className = 'fas fa-sun';
+      }
+    }
+
+    function init() {
+      loadSavedSettings();
+      renderSidebar();
+      updatePage(0);
+      updateReadingProgress();
+      
+      // Clear cache
+      if ('caches' in window) {
+        caches.keys().then(names => {
+          names.forEach(name => caches.delete(name));
+        });
+      }
+    }
+
+    // Start application
+    init();
+  </script>
+</body>
+</html>
